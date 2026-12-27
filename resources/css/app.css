@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| Design tokens (PRD §11.1)
+|--------------------------------------------------------------------------
+| Navy/blue brand palette, warm gold accent, warm-neutral sand surfaces.
+| Plus Jakarta Sans keeps the Indonesian-language UI friendly and
+| legible at small sizes.
+*/
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Navy / blue brand */
+    --color-brand-50: #eef4fb;
+    --color-brand-100: #d9e6f5;
+    --color-brand-200: #b3cce9;
+    --color-brand-300: #84abd8;
+    --color-brand-400: #5588c4;
+    --color-brand-500: #336699;
+    --color-brand-600: #274f7a;
+    --color-brand-700: #1d3c5c;
+    --color-brand-800: #162d45;
+    --color-brand-900: #0f1f30;
+
+    /* Warm gold accent */
+    --color-accent-300: #f7cd60;
+    --color-accent-400: #f0b429;
+    --color-accent-500: #e09a12;
+    --color-accent-600: #c07f0a;
+
+    /* Warm neutral surfaces */
+    --color-sand-50: #faf7f2;
+    --color-sand-100: #f3ede3;
+    --color-sand-200: #e5dccb;
+    --color-sand-300: #d3c6ad;
+}
+
+/* Base typography for the Indonesian public site (PRD §11.2). */
+@layer base {
+    body {
+        @apply bg-sand-50 text-slate-800 antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-500;
+    }
+}
