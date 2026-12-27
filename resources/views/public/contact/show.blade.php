@@ -33,7 +33,9 @@
                     <div>
                         <dt class="font-semibold text-slate-700">Email</dt>
                         <dd class="mt-1 text-slate-600">
-                            {{ $school?->email ?: 'Email resmi belum diverifikasi.' }}
+                            {{ $school?->email ?: 'Email resmi belum diverifikasi.' }}<br>
+                            <a href="mailto:{{ config('sekolah.email_lain') }}" class="text-brand-600">{{ config('sekolah.email_lain') }}</a><br>
+                            <a href="{{ config('sekolah.maps') }}" target="_blank" rel="noopener" class="btn btn-secondary mt-4">Buka di Google Maps</a>
                         </dd>
                     </div>
                 </dl>

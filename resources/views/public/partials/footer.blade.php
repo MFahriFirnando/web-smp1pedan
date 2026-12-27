@@ -14,11 +14,6 @@ existing verified values are shown; unverified data keeps its notice.
             @if (!empty($school?->tagline))
                 <p class="mt-2 max-w-sm text-sm leading-relaxed text-sand-200">{{ $school->tagline }}</p>
             @endif
-            @if (!($school?->isVerified() ?? false))
-                <p class="mt-4 inline-block rounded-md border border-white/15 px-3 py-1.5 text-xs text-sand-200">
-                    Data sekolah belum terverifikasi — mohon diganti dengan informasi resmi.
-                </p>
-            @endif
         </div>
 
         {{-- Contact: only verified data is shown as fact (PRD §2.4) --}}
@@ -38,6 +33,7 @@ existing verified values are shown; unverified data keeps its notice.
                         <span class="text-sand-300">Alamat resmi belum diverifikasi.</span>
                     @endif
                 </li>
+                <li class="ps-6"><a href="{{ config('sekolah.maps') }}" target="_blank" rel="noopener" class="text-accent-300 underline">Buka di Google Maps</a></li>
                 <li class="flex gap-2">
                     <span class="mt-0.5 shrink-0 text-accent-400" aria-hidden="true">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -45,7 +41,7 @@ existing verified values are shown; unverified data keeps its notice.
                         </svg>
                     </span>
                     @if (!empty($school?->phone))
-                        <a href="tel:{{ $school->phone }}" class="transition-colors duration-150 hover:text-white">
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $school->phone) }}" class="transition-colors duration-150 hover:text-white">
                             {{ $school->phone }}
                         </a>
                     @else
@@ -67,6 +63,7 @@ existing verified values are shown; unverified data keeps its notice.
                         <span class="text-sand-300">Email resmi belum diverifikasi.</span>
                     @endif
                 </li>
+                <li class="ps-6"><a href="mailto:{{ config('sekolah.email_lain') }}" class="hover:text-white">{{ config('sekolah.email_lain') }}</a></li>
             </ul>
         </div>
 
@@ -90,6 +87,8 @@ existing verified values are shown; unverified data keeps its notice.
             </ul>
         </nav>
     </div>
+
+    <p class="wordmark" aria-hidden="true">SMPN 1 PEDAN</p>
 
     <div class="border-t border-white/10">
         <div class="container-site flex flex-col gap-2 py-5 text-xs text-sand-300 sm:flex-row sm:items-center sm:justify-between">
