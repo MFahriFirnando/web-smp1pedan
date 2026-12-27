@@ -14,6 +14,7 @@
     @endif
 
     @include('public.sections.life')
+    @include('public.sections.reel')
 
     {{-- Latest published activities (PRD §6.7): a lead story plus a
          quiet list — an editorial spread, not four identical cards. --}}
@@ -267,4 +268,5 @@
             </div>
         </div>
     </section>
+    @include('public.sections.ask')
 @endsection

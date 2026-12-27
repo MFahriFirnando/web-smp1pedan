@@ -453,3 +453,41 @@ footer { background-image: radial-gradient(rgb(255 255 255 / .1) 1.5px, transpar
 [data-admin] main thead th { background: var(--color-brand-800); color: white; }
 [data-auth] { background: var(--color-brand-800) radial-gradient(rgb(255 255 255 / .16) 1.5px, transparent 1.5px) 0 0 / 22px 22px; }
 [data-auth] .card { border-top: 8px solid var(--color-accent-400); box-shadow: 12px 12px 0 var(--color-brand-900); }
+
+/* Kawung batik motif (Central Java) as the site's signature detail. */
+:root { --kawung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' fill='none' stroke='%23ffb224' stroke-width='1.5'%3E%3Cellipse cx='20' cy='9' rx='6' ry='9'/%3E%3Cellipse cx='20' cy='31' rx='6' ry='9'/%3E%3Cellipse cx='9' cy='20' rx='9' ry='6'/%3E%3Cellipse cx='31' cy='20' rx='9' ry='6'/%3E%3C/svg%3E"); }
+footer::before, .ruled-panel.relative::after { content: ''; display: block; height: 40px; background: var(--kawung) repeat-x; }
+.ruled-panel.relative::after { position: absolute; inset: auto 0 0; opacity: .55; }
+main .card:not([class*='overflow']) { background-image: var(--kawung); background-repeat: no-repeat; background-position: right -18px top -18px; background-size: 64px; }
+footer::after { content: 'SMPN 1 PEDAN'; display: block; overflow: hidden; white-space: nowrap; text-align: center; font-weight: 800; font-size: 11vw; line-height: 1.1; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .28); }
+
+/* Frosted header. Blur sits on a layer so fixed menus keep working. */
+header[data-sticky-header] { background: transparent; }
+header[data-sticky-header]::after { content: ''; position: absolute; inset: 5px 0 0; z-index: -1; background: rgb(255 255 255 / .78); backdrop-filter: blur(16px) saturate(1.6); }
+header[data-sticky-header] a:has(img) { white-space: nowrap; flex-shrink: 0; }
+header[data-sticky-header] .container-site { max-width: 86rem; }
+
+.glass { background: rgb(6 40 42 / .55); backdrop-filter: blur(14px) saturate(1.5); border: 1px solid rgb(255 255 255 / .3); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 18px 40px -18px rgb(0 0 0 / .6); }
+h1.text-display { text-wrap: balance; }
+.marquee-reverse { animation-direction: reverse; }
+.reel { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 1rem; scrollbar-color: var(--color-accent-400) transparent; }
+.reel > li { flex: 0 0 min(19rem, 80%); scroll-snap-align: start; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .orn { animation: drift var(--d) ease-in-out infinite alternate; }
+    @keyframes drift { to { translate: 0 -16px; rotate: 20deg; } }
+
+    /* Page transitions between documents. */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: .2s ease both leave; }
+    ::view-transition-new(root) { animation: .45s cubic-bezier(.16, 1, .3, 1) both enter; }
+    @keyframes leave { to { opacity: 0; translate: 0 -12px; } }
+    @keyframes enter { from { opacity: 0; translate: 0 24px; } }
+
+    @supports (animation-timeline: scroll()) {
+        body::after { content: ''; position: fixed; top: 0; left: 0; z-index: 60; width: 100%; height: 5px; background: var(--color-brand-900); transform-origin: left; animation: progress linear both; animation-timeline: scroll(); }
+        @keyframes progress { from { transform: scaleX(0); } }
+        .parallax { animation: parallax linear both; animation-timeline: view(); }
+        @keyframes parallax { from { transform: translateY(36px); } to { transform: translateY(-36px); } }
+    }
+}

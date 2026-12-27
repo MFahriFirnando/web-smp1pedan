@@ -6,7 +6,7 @@
     <x-public.ornaments />
     <div class="container-site relative grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
         <div>
-            <p class="inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-accent-300">{{ $school?->official_name ?? 'SMP Negeri 1 Pedan' }}</p>
+            <p class="inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-accent-300">Pedan, Klaten · Jawa Tengah</p>
             <h1 id="hero-beranda" class="text-display mt-6 !text-white">{{ $heading }}</h1>
             @if ($text)
                 <p class="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">{{ $text }}</p>
@@ -16,12 +16,17 @@
                 <a href="{{ route('profile.index') }}" class="btn btn-quiet btn-lg">Kenali sekolah</a>
             </div>
         </div>
-        <div class="relative mx-auto w-full max-w-lg">
+        <div class="parallax relative mx-auto w-full max-w-lg">
             <div class="pentagon absolute -inset-4 bg-accent-400" aria-hidden="true"></div>
             <x-public.photo file="hero.jpg" alt="Gedung SMP Negeri 1 Pedan" class="pentagon aspect-square" />
-            <span class="absolute -start-2 top-1/4 -rotate-6 rounded-2xl bg-white px-4 py-2 font-bold text-brand-900 shadow-lg">Pramuka</span>
-            <span class="absolute -end-2 bottom-1/4 rotate-6 rounded-2xl bg-flame-500 px-4 py-2 font-bold text-white shadow-lg">PMR</span>
-            <span class="absolute bottom-0 start-1/4 rotate-3 rounded-2xl bg-grape-500 px-4 py-2 font-bold text-white shadow-lg">Basket</span>
+            <a href="{{ route('organisasi') }}" class="glass absolute -start-3 bottom-6 flex items-center gap-3 rounded-2xl p-4 text-white">
+                <span class="text-4xl font-extrabold text-accent-300">{{ count(config('organisasi')) }}</span>
+                <span class="text-sm font-semibold leading-tight">organisasi &amp; eskul<br>untuk diikuti →</span>
+            </a>
+            <a href="{{ route('spmb.show') }}" class="glass absolute -end-3 top-1/4 rounded-2xl p-4 text-white">
+                <span class="block text-lg font-extrabold">SPMB</span>
+                <span class="block text-sm">Jadwal &amp; syarat →</span>
+            </a>
         </div>
     </div>
 </section>
@@ -34,6 +39,15 @@
                         <li class="flex items-center gap-6 pe-6 text-lg font-extrabold text-brand-900">{{ $item['name'] }} <span class="pentagon size-4 bg-brand-900" aria-hidden="true"></span></li>
                     @endforeach
                 </ul>
+            @endforeach
+        </div>
+    </div>
+</div>
+<div class="-mt-5 overflow-hidden bg-sand-50 pb-4" aria-hidden="true">
+    <div class="rotate-1 bg-flame-500 py-2">
+        <div class="marquee marquee-reverse">
+            @foreach (range(1, 12) as $i)
+                <span class="pe-8 font-extrabold text-white">Belajar ✦ Berkarakter ✦ Berkarya ✦</span>
             @endforeach
         </div>
     </div>

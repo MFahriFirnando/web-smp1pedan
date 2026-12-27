@@ -1,7 +1,7 @@
 <section class="bg-white" aria-labelledby="kehidupan">
     <div class="container-site py-20 sm:py-28">
         <h2 id="kehidupan" class="text-section max-w-xl">Hari-hari di sekolah</h2>
-        <div class="mt-10 grid gap-4 md:grid-cols-3">
+        <div class="parallax mt-10 grid gap-4 md:grid-cols-3">
             <x-public.photo file="kegiatan-1.jpg" alt="Siswa belajar di kelas" class="aspect-[4/3] rounded-3xl md:col-span-2 md:row-span-2 md:aspect-auto" />
             <x-public.photo file="kegiatan-2.jpg" alt="Kegiatan ekstrakurikuler" class="aspect-[4/3] rounded-3xl" />
             <x-public.photo file="kegiatan-3.jpg" alt="Upacara di halaman sekolah" class="aspect-[4/3] rounded-3xl" />
