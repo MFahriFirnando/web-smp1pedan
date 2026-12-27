@@ -443,3 +443,41 @@ document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initStickyHeader();
 });
+/* The CSP blocks inline scripts and handlers, so admin behaviour lives here. */
+document.addEventListener('change', (event) => {
+    if (event.target.matches('[data-autosubmit]')) event.target.form.requestSubmit();
+});
+document.addEventListener('submit', (event) => {
+    const message = event.target.dataset.confirm;
+    if (message && !window.confirm(message)) event.preventDefault();
+});
+document.getElementById('add-spmb-section')?.addEventListener('click', () => {
+    const html = document.getElementById('spmb-row').innerHTML.replaceAll('__i__', Date.now());
+    document.getElementById('spmb-rows').insertAdjacentHTML('beforeend', html);
+});
+document.getElementById('spmb-rows')?.addEventListener('click', (event) => {
+    event.target.closest('[data-remove-row]')?.closest('[data-spmb-section]').remove();
+});
+
+    document.getElementById('add-gallery-item')?.addEventListener('click', () => {
+        const container = document.getElementById('gallery-items');
+        const index = container.querySelectorAll('[data-gallery-item]').length;
+        const row = container.querySelector('[data-gallery-item]').cloneNode(true);
+
+        row.querySelectorAll('select, input').forEach((field) => {
+            const match = field.id.match(/items-(\d+)-/);
+            const next = match ? Number(match[1]) + index : index;
+            field.id = field.id.replace(/items-\d+-/, `items-${next}-`);
+            field.name = field.name.replace(/items\[\d+\]/, `items[${next}]`);
+            field.value = '';
+        });
+
+        container.appendChild(row);
+    });
+
+    document.getElementById('gallery-items')?.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-remove-item]');
+        if (button) {
+            button.closest('[data-gallery-item]').remove();
+        }
+    });

@@ -19,7 +19,7 @@
                 <label for="category" class="text-sm font-medium text-slate-700">Kategori:</label>
                 <select id="category" name="category"
                     class="select"
-                    onchange="this.form.submit()">
+                    data-autosubmit>
                     <option value="">Semua kategori</option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->slug }}" @selected($selectedCategory === $category->slug)>

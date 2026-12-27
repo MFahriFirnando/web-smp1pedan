@@ -23,13 +23,7 @@ polished mobile drawer. Navigation data and destinations are unchanged.
     <div class="container-site flex items-center justify-between gap-4 py-3">
         {{-- School identity: logo + name (PRD §8.1) --}}
         <a href="{{ route('home') }}" class="group flex items-center gap-3">
-            @if (isset($school) && $school?->logo)
-                <img src="{{ $school->logo->url() }}" alt="Logo {{ $school->official_name }}"
-                    class="h-11 w-11 rounded-lg object-cover" width="44" height="44">
-            @else
-                <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-800 font-display text-sm font-medium text-white"
-                    aria-hidden="true">SMP</span>
-            @endif
+            <img src="{{ $school?->logo?->url() ?? asset('images/logo-smp1pedan.png') }}" alt="" class="size-12 object-contain" width="48" height="48">
             <span class="leading-tight">
                 <span class="block font-display text-base font-medium text-brand-900 sm:text-lg">
                     {{ $school?->official_name ?? 'SMP Negeri 1 Pedan' }}

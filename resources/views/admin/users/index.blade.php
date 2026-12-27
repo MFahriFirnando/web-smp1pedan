@@ -11,7 +11,7 @@
             <label for="status" class="sr-only">Filter status</label>
             <select id="status" name="status"
                 class="select"
-                onchange="this.form.submit()">
+                data-autosubmit>
                 <option value="">Semua status</option>
                 <option value="active" @selected(request('status') === 'active')>Aktif</option>
                 <option value="disabled" @selected(request('status') === 'disabled')>Nonaktif</option>

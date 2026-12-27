@@ -18,7 +18,7 @@
             <label for="phase" class="text-sm font-medium text-slate-700">Fase program:</label>
             <select id="phase" name="phase"
                 class="select"
-                onchange="this.form.submit()">
+                data-autosubmit>
                 <option value="">Semua fase</option>
                 @foreach ($phases as $phase)
                     <option value="{{ $phase->value }}" @selected($selectedPhase === $phase->value)>

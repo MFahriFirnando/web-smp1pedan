@@ -8,6 +8,7 @@
     <title>@yield('title', 'SMP Negeri 1 Pedan') — SMP Negeri 1 Pedan</title>
     <meta name="description" content="@yield('meta_description', 'Situs resmi SMP Negeri 1 Pedan: profil sekolah, program, prestasi, kegiatan, berita, pengumuman, dan informasi SPMB.')">
 
+    <link rel="icon" href="{{ asset('images/logo-smp1pedan.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @fonts
 </head>

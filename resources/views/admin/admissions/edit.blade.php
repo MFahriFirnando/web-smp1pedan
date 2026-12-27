@@ -40,7 +40,8 @@
                 tanya jawab, kontak, dan galeri.
             </p>
 
-            <div class="space-y-3">
+            <input type="hidden" name="sections_present" value="1">
+            <div id="spmb-rows" class="space-y-3">
                 @foreach ($page->sections as $index => $section)
                     @include('admin.admissions.partials.section-row', [
                         'index' => $index,
@@ -52,15 +53,9 @@
                     ])
                 @endforeach
 
-                {{-- One blank row so admins can always add a section --}}
-                @include('admin.admissions.partials.section-row', [
-                    'index' => $page->sections->count(),
-                    'sectionType' => '',
-                    'heading' => '',
-                    'text' => '',
-                    'enabled' => true,
-                    'sectionTypes' => \App\Http\Controllers\Admin\PageController::SECTION_TYPES,
-                ])
+                <template id="spmb-row">
+                    @include('admin.admissions.partials.section-row', ['index' => '__i__', 'sectionType' => '', 'heading' => '', 'text' => '', 'enabled' => true, 'sectionTypes' => \App\Http\Controllers\Admin\PageController::SECTION_TYPES])
+                </template>
             </div>
 
             <button type="button" id="add-spmb-section"
@@ -80,22 +75,4 @@
             </a>
         </div>
     </form>
-
-    {{-- Section repeater behaviour (progressive enhancement). --}}
-    <script>
-        document.getElementById('add-spmb-section')?.addEventListener('click', () => {
-            const template = document.querySelector('[data-spmb-section]');
-            const clone = template.cloneNode(true);
-            const count = document.querySelectorAll('[data-spmb-section]').length;
-
-            clone.querySelectorAll('select, input').forEach((field) => {
-                const match = field.id.match(/spmb-sections-(\d+)-/);
-                const next = match ? Number(match[1]) + count : count;
-                field.id = field.id.replace(/spmb-sections-\d+-/, `spmb-sections-${next}-`);
-                field.name = field.name.replace(/sections\[\d+\]/, `sections[${next}]`);
-            });
-
-            template.parentElement.appendChild(clone);
-        });
-    </script>
 @endsection

@@ -10,7 +10,7 @@
         <label for="action" class="sr-only">Filter aksi</label>
         <select id="action" name="action"
             class="select"
-            onchange="this.form.submit()">
+            data-autosubmit>
             <option value="">Semua aksi</option>
             @foreach ($actions as $action)
                 <option value="{{ $action }}" @selected($selectedAction === $action)>

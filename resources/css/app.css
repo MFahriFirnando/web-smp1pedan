@@ -20,30 +20,31 @@
     --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
     /* Navy / blue brand */
-    --color-brand-50: #eef4fb;
-    --color-brand-100: #d9e6f5;
-    --color-brand-200: #b3cce9;
-    --color-brand-300: #84abd8;
-    --color-brand-400: #5588c4;
-    --color-brand-500: #336699;
-    --color-brand-600: #274f7a;
-    --color-brand-700: #1d3c5c;
-    --color-brand-800: #162d45;
-    --color-brand-900: #0f1f30;
+    --color-brand-50: #eef1ff;
+    --color-brand-100: #dfe4ff;
+    --color-brand-200: #c1caff;
+    --color-brand-300: #97a4fb;
+    --color-brand-400: #6674ee;
+    --color-brand-500: #3d4bd6;
+    --color-brand-600: #2b37b5;
+    --color-brand-700: #222c91;
+    --color-brand-800: #1a2270;
+    --color-brand-900: #101546;
 
     /* Warm gold accent — used sparingly */
-    --color-accent-300: #f7cd60;
-    --color-accent-400: #f0b429;
-    --color-accent-500: #e09a12;
-    --color-accent-600: #c07f0a;
-    --color-accent-700: #97650b;
+    --color-accent-300: #ffd666;
+    --color-accent-400: #ffc22b;
+    --color-accent-500: #f0a500;
+    --color-accent-600: #b87800;
+    --color-accent-700: #8a5a00;
 
     /* Warm neutral surfaces */
-    --color-sand-50: #f7f8fa;
-    --color-sand-100: #eef0f4;
-    --color-sand-200: #e3e6ec;
-    --color-sand-300: #ced3dc;
-    --color-sand-400: #aab2c0;
+    --color-flame-500: #dc3a2c;
+    --color-sand-50: #f6f7fd;
+    --color-sand-100: #eceefa;
+    --color-sand-200: #dfe2f3;
+    --color-sand-300: #c8cde6;
+    --color-sand-400: #a3a9c9;
 }
 
 /*
@@ -354,6 +355,16 @@
 |--------------------------------------------------------------------------
 */
 @layer components {
+    /* Ornaments: dot field and the pentagon taken from the school crest. */
+    .ruled-panel {
+        background-image: radial-gradient(rgb(255 255 255 / 0.14) 1.5px, transparent 1.5px);
+        background-size: 22px 22px;
+    }
+
+    .pentagon {
+        clip-path: polygon(50% 0, 100% 28%, 91% 100%, 9% 100%, 0 28%);
+    }
+
     /* FAQ disclosure marker rotates when the row is open. */
     .faq-marker {
         transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);

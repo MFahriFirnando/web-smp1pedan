@@ -7,6 +7,7 @@ existing verified values are shown; unverified data keeps its notice.
     <div class="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
         {{-- Identity --}}
         <div class="lg:col-span-5">
+            <img src="{{ $school?->logo?->url() ?? asset('images/logo-smp1pedan.png') }}" alt="" class="mb-4 size-20 rounded-2xl bg-white p-2 object-contain" width="48" height="48">
             <h2 class="font-display text-xl font-medium text-white">
                 {{ $school?->official_name ?? 'SMP Negeri 1 Pedan' }}
             </h2>

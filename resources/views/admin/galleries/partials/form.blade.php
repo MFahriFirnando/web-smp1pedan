@@ -91,28 +91,3 @@
         hint="Maksimum 500 karakter." />
 </div>
 
-{{-- Small progressive-enhancement script for the item repeater. --}}
-<script>
-    document.getElementById('add-gallery-item')?.addEventListener('click', () => {
-        const container = document.getElementById('gallery-items');
-        const index = container.querySelectorAll('[data-gallery-item]').length;
-        const row = container.querySelector('[data-gallery-item]').cloneNode(true);
-
-        row.querySelectorAll('select, input').forEach((field) => {
-            const match = field.id.match(/items-(\d+)-/);
-            const next = match ? Number(match[1]) + index : index;
-            field.id = field.id.replace(/items-\d+-/, `items-${next}-`);
-            field.name = field.name.replace(/items\[\d+\]/, `items[${next}]`);
-            field.value = '';
-        });
-
-        container.appendChild(row);
-    });
-
-    document.getElementById('gallery-items')?.addEventListener('click', (event) => {
-        const button = event.target.closest('[data-remove-item]');
-        if (button) {
-            button.closest('[data-gallery-item]').remove();
-        }
-    });
-</script>

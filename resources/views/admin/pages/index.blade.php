@@ -8,7 +8,7 @@
             <label for="status" class="sr-only">Filter status</label>
             <select id="status" name="status"
                 class="select"
-                onchange="this.form.submit()">
+                data-autosubmit>
                 <option value="">Semua status</option>
                 @foreach ($statuses as $status)
                     <option value="{{ $status->value }}" @selected($selectedStatus === $status->value)>
@@ -20,7 +20,7 @@
             <label for="type" class="sr-only">Filter tipe</label>
             <select id="type" name="type"
                 class="select"
-                onchange="this.form.submit()">
+                data-autosubmit>
                 <option value="">Semua tipe</option>
                 @foreach ($types as $type)
                     <option value="{{ $type->value }}" @selected($selectedType === $type->value)>

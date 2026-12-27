@@ -65,6 +65,12 @@ class AdmissionController extends Controller
             'Anda tidak memiliki izin untuk mengubah konten SPMB.'
         );
 
+        // Ignore rows that were added but left completely empty.
+        $request->merge(['sections' => array_values(array_filter(
+            $request->array('sections'),
+            fn ($row) => filled($row['section_type'] ?? null) || filled($row['heading'] ?? null) || filled($row['text'] ?? null),
+        ))]);
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'min:3', 'max:150'],
             'body' => ['nullable', 'string'],
@@ -79,7 +85,7 @@ class AdmissionController extends Controller
 
         $page->update($request->only('title', 'body'));
 
-        if ($request->filled('sections')) {
+        if ($request->has('sections_present') || $request->filled('sections')) {
             $page->sections()->delete();
 
             foreach ($request->array('sections') as $index => $section) {

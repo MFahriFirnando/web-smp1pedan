@@ -76,7 +76,7 @@
                 <label for="visibility" class="sr-only">Filter visibilitas</label>
                 <select id="visibility" name="visibility"
                     class="select"
-                    onchange="this.form.submit()">
+                    data-autosubmit>
                     <option value="">Semua visibilitas</option>
                     @foreach ($visibilities as $visibility)
                         <option value="{{ $visibility->value }}" @selected($selectedVisibility === $visibility->value)>
@@ -148,7 +148,7 @@
                                 </form>
 
                                 <form method="POST" action="{{ route('admin.media.destroy', $item) }}"
-                                    onsubmit="return confirm('Hapus media ini dari pustaka? Konten yang sudah memakainya tetap aman.')">
+                                    data-confirm="Hapus media ini dari pustaka? Konten yang sudah memakainya tetap aman.">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"

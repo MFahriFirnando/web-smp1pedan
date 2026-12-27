@@ -13,6 +13,8 @@
         @endforeach
     @endif
 
+    @include('public.sections.life')
+
     {{-- Latest published activities (PRD §6.7): a lead story plus a
          quiet list — an editorial spread, not four identical cards. --}}
     <section class="bg-white" data-reveal aria-labelledby="kegiatan-terbaru">

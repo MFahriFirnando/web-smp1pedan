@@ -25,7 +25,7 @@
 
     {{-- Disable instead of delete keeps the audit trail intact (PRD §12.3) --}}
     <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
-        onsubmit="return confirm('Nonaktifkan akun ini? Jejak audit tetap tersimpan.')"
+        data-confirm="Nonaktifkan akun ini? Jejak audit tetap tersimpan."
         class="mt-8 rounded-xl border border-rose-200 bg-rose-50 p-5">
         @csrf
         @method('DELETE')

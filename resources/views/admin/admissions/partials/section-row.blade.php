@@ -15,8 +15,7 @@ Props:
     <div class="min-w-40">
         <label for="{{ $rowId }}-type" class="sr-only">Tipe bagian</label>
         <select id="{{ $rowId }}-type" name="sections[{{ $index }}][section_type]"
-            class="input"
-            required>
+            class="input">
             <option value="">— Pilih tipe —</option>
             @foreach ($sectionTypes as $value => $label)
                 <option value="{{ $value }}" @selected($sectionType === $value)>{{ $label }}</option>
@@ -47,4 +46,5 @@ Props:
             class="rounded border-sand-300 text-brand-600 focus:ring-brand-500">
         <label for="{{ $rowId }}-enabled" class="text-xs text-slate-600">Tampil</label>
     </div>
+    <button type="button" data-remove-row class="btn btn-ghost btn-sm">Hapus</button>
 </div>

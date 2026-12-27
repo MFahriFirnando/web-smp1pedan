@@ -9,7 +9,7 @@
             <label for="status" class="sr-only">Filter status</label>
             <select id="status" name="status"
                 class="select"
-                onchange="this.form.submit()">
+                data-autosubmit>
                 <option value="">Semua status</option>
                 @foreach ($statuses as $status)
                     <option value="{{ $status->value }}" @selected($selectedStatus === $status->value)>

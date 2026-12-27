@@ -1,45 +1,25 @@
-{{--
-Page header with breadcrumb (PRD §8.3–§8.5): editorial page title,
-concise introduction, and a quiet breadcrumb trail.
-
-Props:
-- title: string
-- description?: string|null
-- breadcrumb?: array<int, array{label: string, url?: string|null}>
-- eyebrow?: string|null (compact label above the title)
---}}
 @props(['title', 'description' => null, 'breadcrumb' => [], 'eyebrow' => null])
-
-<section class="border-b border-sand-200 bg-white">
-    <div class="container-site py-10 sm:py-14">
+<section class="ruled-panel relative overflow-hidden bg-brand-800 text-white">
+    <div class="pentagon absolute -end-10 -bottom-16 size-64 bg-white/10" aria-hidden="true"></div>
+    <div class="container-site relative py-14 sm:py-20">
         @if ($breadcrumb !== [])
-            <nav aria-label="Breadcrumb" class="mb-4 text-sm text-slate-500">
-                <ol class="flex flex-wrap items-center gap-1.5">
+            <nav aria-label="Breadcrumb" class="mb-5 text-sm text-brand-200">
+                <ol class="flex flex-wrap gap-2">
                     @foreach ($breadcrumb as $crumb)
-                        <li class="flex items-center gap-1.5">
+                        <li>
                             @if (!empty($crumb['url']))
-                                <a href="{{ $crumb['url'] }}"
-                                    class="transition-colors duration-150 hover:text-brand-600">{{ $crumb['label'] }}</a>
+                                <a href="{{ $crumb['url'] }}" class="hover:text-white">{{ $crumb['label'] }}</a> <span aria-hidden="true">/</span>
                             @else
-                                <span aria-current="page" class="font-medium text-brand-800">{{ $crumb['label'] }}</span>
-                            @endif
-                            @if (! $loop->last)
-                                <span aria-hidden="true" class="text-sand-400">/</span>
+                                <span aria-current="page" class="text-white">{{ $crumb['label'] }}</span>
                             @endif
                         </li>
                     @endforeach
                 </ol>
             </nav>
         @endif
-
-        @if ($eyebrow)
-            <p class="eyebrow mb-3">{{ $eyebrow }}</p>
-        @endif
-
-        <h1 class="text-title max-w-3xl">{{ $title }}</h1>
-
+        <h1 class="text-title max-w-3xl !font-bold !text-white">{{ $title }}</h1>
         @if ($description)
-            <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">{{ $description }}</p>
+            <p class="mt-4 max-w-2xl text-lg text-brand-100">{{ $description }}</p>
         @endif
     </div>
 </section>
