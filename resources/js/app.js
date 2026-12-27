@@ -371,31 +371,36 @@ function initShare() {
 }
 
 /**
- * One-time scroll reveal for selected non-critical sections (PRD §9.1).
- * Content stays visible when JavaScript is disabled; the observer only
- * adds the reveal state.
+ * Scroll reveal: each block inside a section rises in as it enters the
+ * viewport. Items that appear together are staggered. Grids and lists
+ * reveal their children one by one, so Blade files need no extra markup.
  */
 function initReveal() {
-    const targets = document.querySelectorAll('[data-reveal]');
-
-    if (targets.length === 0 || !('IntersectionObserver' in window)) {
-        targets.forEach((el) => el.classList.add('is-revealed'));
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-revealed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { rootMargin: '0px 0px -10% 0px', threshold: 0.05 }
+    const targets = [...document.querySelectorAll('main section .container-site > *')].flatMap((el) =>
+        el.matches('ul, ol, .grid') && el.children.length ? [...el.children] : [el]
     );
 
-    targets.forEach((el) => observer.observe(el));
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries
+                .filter((entry) => entry.isIntersecting)
+                .forEach((entry, index) => {
+                    entry.target.style.setProperty('--i', Math.min(index, 5));
+                    entry.target.classList.add('is-revealed');
+                    observer.unobserve(entry.target);
+                });
+        },
+        { rootMargin: '0px 0px -8% 0px' }
+    );
+
+    targets.forEach((el) => {
+        el.classList.add('reveal');
+        observer.observe(el);
+    });
 }
 
 /**

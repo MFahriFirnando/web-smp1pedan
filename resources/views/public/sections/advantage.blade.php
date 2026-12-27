@@ -1,27 +1,16 @@
-{{--
-Advantage section (PRD §8.2): a school advantage presented as a numbered
-editorial entry — structure without decorative icons.
---}}
+{{-- Advantage: heading and text side by side. No numbering, because
+     advantages are not a sequence. --}}
 @php
     $heading = $section->content_json['heading'] ?? 'Keunggulan';
     $text = $section->content_json['text'] ?? null;
-    $number = $index !== null ? str_pad((string) $index, 2, '0', STR_PAD_LEFT) : null;
 @endphp
 
-<section class="border-b border-sand-200 bg-white" aria-labelledby="keunggulan-heading-{{ $section->id }}">
-    <div class="container-site flex gap-6 py-10 sm:gap-10 sm:py-12">
-        @if ($number)
-            <span class="font-display text-4xl font-medium leading-none text-accent-500 sm:text-5xl"
-                aria-hidden="true">{{ $number }}</span>
-        @endif
+<section class="bg-white" aria-labelledby="keunggulan-heading-{{ $section->id }}">
+    <div class="container-site grid gap-4 border-t border-sand-200 py-12 sm:py-16 lg:grid-cols-2 lg:gap-12">
+        <h3 id="keunggulan-heading-{{ $section->id }}" class="text-section">{{ $heading }}</h3>
 
-        <div class="max-w-2xl">
-            <h3 id="keunggulan-heading-{{ $section->id }}" class="font-display text-xl font-medium text-brand-900 sm:text-2xl">
-                {{ $heading }}
-            </h3>
-            @if (!empty($text))
-                <p class="mt-2.5 leading-relaxed text-slate-600">{{ $text }}</p>
-            @endif
-        </div>
+        @if (!empty($text))
+            <p class="max-w-xl text-lg leading-relaxed text-slate-600">{{ $text }}</p>
+        @endif
     </div>
 </section>

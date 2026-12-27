@@ -15,8 +15,8 @@
 
     {{-- Latest published activities (PRD §6.7): a lead story plus a
          quiet list — an editorial spread, not four identical cards. --}}
-    <section class="border-b border-sand-200 bg-white" data-reveal aria-labelledby="kegiatan-terbaru">
-        <div class="container-site py-14 sm:py-16">
+    <section class="bg-white" data-reveal aria-labelledby="kegiatan-terbaru">
+        <div class="container-site py-20 sm:py-28">
             <div class="flex items-end justify-between gap-4">
                 <div>
                     <p class="eyebrow">Kegiatan</p>
@@ -128,8 +128,8 @@
          priority labels — not cards, because these are time-bound
          official notices. --}}
     @if ($announcements->isNotEmpty())
-        <section class="border-b border-sand-200 bg-sand-50" data-reveal aria-labelledby="pengumuman-terkini">
-            <div class="container-site py-14 sm:py-16">
+        <section class="bg-sand-50" data-reveal aria-labelledby="pengumuman-terkini">
+            <div class="container-site py-20 sm:py-28">
                 <div class="flex items-end justify-between gap-4">
                     <div>
                         <p class="eyebrow">Informasi Resmi</p>
@@ -178,8 +178,8 @@
          simple ledger — level, title, year — with an editorial number
          column. --}}
     @if ($achievements->isNotEmpty())
-        <section class="border-b border-sand-200 bg-white" data-reveal aria-labelledby="prestasi-unggulan">
-            <div class="container-site py-14 sm:py-16">
+        <section class="bg-white" data-reveal aria-labelledby="prestasi-unggulan">
+            <div class="container-site py-20 sm:py-28">
                 <div class="flex items-end justify-between gap-4">
                     <div>
                         <p class="eyebrow">Rekor Sekolah</p>
@@ -196,9 +196,6 @@
                         <li>
                             <a href="{{ route('achievements.show', $achievement) }}"
                                 class="group flex items-baseline gap-4 bg-white px-5 py-4 transition-colors duration-150 hover:bg-brand-50/60 sm:gap-8 sm:px-6">
-                                <span class="font-display text-sm font-medium text-accent-600" aria-hidden="true">
-                                    {{ str_pad((string) $loop->index + 1, 2, '0', STR_PAD_LEFT) }}
-                                </span>
                                 <span class="badge badge-neutral shrink-0">{{ $achievement->level->label() }}</span>
                                 <span class="min-w-0 flex-1 font-display text-base font-medium leading-snug text-brand-900 transition-colors duration-150 group-hover:text-brand-600 sm:text-lg">
                                     {{ $achievement->title }}
@@ -217,8 +214,8 @@
     {{-- Latest news (PRD §6.8): reuses the shared content card for a
          consistent archive entry rhythm. --}}
     @if ($posts->isNotEmpty())
-        <section class="border-b border-sand-200 bg-sand-50" data-reveal aria-labelledby="berita-terbaru">
-            <div class="container-site py-14 sm:py-16">
+        <section class="bg-sand-50" data-reveal aria-labelledby="berita-terbaru">
+            <div class="container-site py-20 sm:py-28">
                 <div class="flex items-end justify-between gap-4">
                     <div>
                         <p class="eyebrow">Kabar Sekolah</p>
@@ -249,7 +246,7 @@
     {{-- SPMB strip (PRD §6.10): the standing admission call-to-action on
          a deep brand panel with the ruled texture used elsewhere. --}}
     <section class="bg-white" data-reveal aria-labelledby="spmb-beranda">
-        <div class="container-site py-14 sm:py-16">
+        <div class="container-site py-20 sm:py-28">
             <div class="ruled-panel rounded-2xl bg-brand-800 px-8 py-10 text-white sm:px-12 sm:py-12">
                 <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                     <div class="max-w-xl">

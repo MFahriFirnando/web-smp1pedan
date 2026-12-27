@@ -12,10 +12,6 @@ export default defineConfig({
                 bunny('Plus Jakarta Sans', {
                     weights: [400, 500, 600, 700],
                 }),
-                bunny('Newsreader', {
-                    weights: [400, 500, 600],
-                    styles: ['normal', 'italic'],
-                }),
             ],
         }),
         tailwindcss(),
