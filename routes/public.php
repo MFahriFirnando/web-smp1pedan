@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Route;
 
 // Home — editorial landing page (PRD §6.2).
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::view('/organisasi', 'public.organisasi')->name('organisasi');
 
 // School profile (PRD §6.3) and advantages (PRD §6.4).
 Route::get('/profil', [ProfileController::class, 'index'])->name('profile.index');

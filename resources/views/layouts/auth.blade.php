@@ -11,7 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @fonts
 </head>
-<body class="flex min-h-screen items-center justify-center bg-sand-50 p-4">
+<body data-auth class="flex min-h-screen items-center justify-center bg-sand-50 p-4">
     <div class="w-full max-w-md">
         {{-- School identity (PRD §12.1): quiet, institutional sign-in --}}
         <div class="mb-6 text-center">

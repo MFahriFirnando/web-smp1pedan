@@ -1,6 +1,6 @@
 @props(['title', 'description' => null, 'breadcrumb' => [], 'eyebrow' => null])
 <section class="ruled-panel relative overflow-hidden bg-brand-800 text-white">
-    <div class="pentagon absolute -end-10 -bottom-16 size-64 bg-white/10" aria-hidden="true"></div>
+    <x-public.ornaments />
     <div class="container-site relative py-14 sm:py-20">
         @if ($breadcrumb !== [])
             <nav aria-label="Breadcrumb" class="mb-5 text-sm text-brand-200">

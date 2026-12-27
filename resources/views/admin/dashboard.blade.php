@@ -3,6 +3,19 @@
 @section('title', 'Dasbor Admin')
 
 @section('content')
+    <div class="relative mb-6 overflow-hidden rounded-3xl bg-brand-800 p-8 text-white">
+        <x-public.ornaments class="opacity-60" />
+        <div class="relative">
+            <p class="text-2xl font-extrabold">Halo, {{ auth('admin')->user()?->name }}</p>
+            <p class="mt-1 text-brand-100">Apa yang mau diperbarui hari ini?</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+                <a href="{{ route('admin.content.activities.index') }}" class="btn btn-accent">Kelola kegiatan</a>
+                <a href="{{ route('admin.content.news.index') }}" class="btn btn-quiet">Kelola berita</a>
+                <a href="{{ route('admin.content.admissions.edit') }}" class="btn btn-quiet">Kelola SPMB</a>
+            </div>
+        </div>
+    </div>
+
     {{-- Dashboard (PRD §8.2): counts by type/status, recent content,
          scheduled items, unread contact messages. --}}
 

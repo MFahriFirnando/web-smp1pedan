@@ -105,13 +105,18 @@ class AppServiceProvider extends ServiceProvider
     private function sharePublicViewData(): void
     {
         View::composer('layouts.public', function (\Illuminate\View\View $view) {
-            $view->with('school', SchoolProfile::current())
-                ->with('navigation', MenuItem::query()
+            $menu = MenuItem::query()
                     ->visible()
                     ->topLevel()
                     ->orderBy('position')
                     ->with('children')
-                    ->get());
+                    ->get();
+
+            if (! $menu->contains('url', '/organisasi')) {
+                $menu->push((new MenuItem)->forceFill(['label' => 'Organisasi', 'url' => '/organisasi', 'target' => '_self'])->setRelation('children', collect()));
+            }
+
+            $view->with('school', SchoolProfile::current())->with('navigation', $menu);
         });
     }
 

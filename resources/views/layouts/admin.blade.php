@@ -11,7 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @fonts
 </head>
-<body class="min-h-screen bg-sand-50">
+<body data-admin class="min-h-screen bg-sand-50">
     @php
         $admin = auth('admin')->user();
     @endphp
@@ -92,9 +92,7 @@
         <aside class="hidden w-64 shrink-0 flex-col border-r border-sand-200 bg-white lg:flex">
             <div class="border-b border-sand-200 p-4">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-800 font-display text-sm font-medium text-white" aria-hidden="true">
-                        CMS
-                    </span>
+                    <img src="{{ asset('images/logo-smp1pedan.png') }}" alt="" class="size-12 rounded-xl bg-white p-1">
                     <span class="leading-tight">
                         <span class="block font-display text-base font-medium text-brand-900">SMP Negeri 1 Pedan</span>
                         <span class="block text-xs text-slate-500">Panel Admin</span>

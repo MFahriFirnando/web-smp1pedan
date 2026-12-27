@@ -20,31 +20,32 @@
     --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
     /* Navy / blue brand */
-    --color-brand-50: #eef1ff;
-    --color-brand-100: #dfe4ff;
-    --color-brand-200: #c1caff;
-    --color-brand-300: #97a4fb;
-    --color-brand-400: #6674ee;
-    --color-brand-500: #3d4bd6;
-    --color-brand-600: #2b37b5;
-    --color-brand-700: #222c91;
-    --color-brand-800: #1a2270;
-    --color-brand-900: #101546;
+    --color-brand-50: #ecfdf8;
+    --color-brand-100: #d1faee;
+    --color-brand-200: #a5f0dc;
+    --color-brand-300: #6ce0c6;
+    --color-brand-400: #2fc6aa;
+    --color-brand-500: #12a38d;
+    --color-brand-600: #0c8374;
+    --color-brand-700: #0d675d;
+    --color-brand-800: #0b4440;
+    --color-brand-900: #06282a;
 
     /* Warm gold accent — used sparingly */
-    --color-accent-300: #ffd666;
-    --color-accent-400: #ffc22b;
-    --color-accent-500: #f0a500;
-    --color-accent-600: #b87800;
-    --color-accent-700: #8a5a00;
+    --color-accent-300: #ffd579;
+    --color-accent-400: #ffb224;
+    --color-accent-500: #f59300;
+    --color-accent-600: #b86e00;
+    --color-accent-700: #8a5200;
 
     /* Warm neutral surfaces */
-    --color-flame-500: #dc3a2c;
-    --color-sand-50: #f6f7fd;
-    --color-sand-100: #eceefa;
-    --color-sand-200: #dfe2f3;
-    --color-sand-300: #c8cde6;
-    --color-sand-400: #a3a9c9;
+    --color-flame-500: #ff5747;
+    --color-grape-500: #6d4aff;
+    --color-sand-50: #f5faf9;
+    --color-sand-100: #e9f3f1;
+    --color-sand-200: #d8e9e5;
+    --color-sand-300: #bdd6d0;
+    --color-sand-400: #93b3ac;
 }
 
 /*
@@ -425,3 +426,30 @@
         @apply border-brand-600 bg-brand-600 text-white;
     }
 }
+/* Ornaments and details (unlayered so they win over utilities). */
+.text-section::after { content: ''; display: block; width: 7.5rem; height: .75rem; margin-top: .6rem; background: var(--color-flame-500); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'%3E%3Cpath d='M0 6q10-8 20 0t20 0' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x 0 0 / 2.5rem .75rem; }
+.text-section.text-center::after { margin-inline: auto; }
+main#konten > section:not(.ruled-panel) { position: relative; }
+main#konten > section:not(.ruled-panel)::after { content: ''; position: absolute; top: 2rem; right: 2rem; width: 5rem; height: 5rem; pointer-events: none; opacity: .5; background: radial-gradient(var(--color-brand-400) 2px, transparent 2.5px) 0 0 / 1rem 1rem; }
+header[data-sticky-header]::before { content: ''; display: block; height: 5px; background: linear-gradient(90deg, var(--color-brand-500) 0 25%, var(--color-accent-400) 0 50%, var(--color-flame-500) 0 75%, var(--color-grape-500) 0); }
+.card-hover { transition: translate .2s, box-shadow .2s; }
+.card-hover:hover { translate: 0 -6px; box-shadow: 6px 6px 0 var(--color-brand-900); }
+.marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { translate: -50% 0; } }
+footer { background-image: radial-gradient(rgb(255 255 255 / .1) 1.5px, transparent 1.5px); background-size: 22px 22px; border-top: 8px solid var(--color-accent-400) !important; }
+
+/* Admin and sign-in screens. */
+[data-admin] aside, [data-admin] #drawer-admin { background: var(--color-brand-900) radial-gradient(rgb(255 255 255 / .1) 1.5px, transparent 1.5px) 0 0 / 20px 20px; border: 0; }
+[data-admin] :is(aside, #drawer-admin) :is(a, p, span, svg, button) { color: var(--color-brand-100); }
+[data-admin] :is(aside, #drawer-admin) a:hover { background: rgb(255 255 255 / .1); }
+[data-admin] :is(aside, #drawer-admin) nav a.bg-brand-50, [data-admin] :is(aside, #drawer-admin) nav a.bg-brand-50 svg { background: var(--color-accent-400); color: var(--color-brand-900); }
+[data-admin] :is(aside, #drawer-admin) .btn { background: transparent; border-color: var(--color-brand-600); }
+[data-admin] header { border-bottom: 4px solid var(--color-accent-400); }
+[data-admin] main .card { border-top: 5px solid var(--color-brand-500); box-shadow: 0 10px 24px -18px var(--color-brand-900); }
+[data-admin] main .card:nth-child(4n+2) { border-top-color: var(--color-accent-400); }
+[data-admin] main .card:nth-child(4n+3) { border-top-color: var(--color-flame-500); }
+[data-admin] main .card:nth-child(4n) { border-top-color: var(--color-grape-500); }
+[data-admin] main thead th { background: var(--color-brand-800); color: white; }
+[data-auth] { background: var(--color-brand-800) radial-gradient(rgb(255 255 255 / .16) 1.5px, transparent 1.5px) 0 0 / 22px 22px; }
+[data-auth] .card { border-top: 8px solid var(--color-accent-400); box-shadow: 12px 12px 0 var(--color-brand-900); }
