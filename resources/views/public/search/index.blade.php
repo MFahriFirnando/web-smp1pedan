@@ -12,14 +12,14 @@
         ]"
     />
 
-    <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         <form method="GET" action="{{ route('search.index') }}" class="flex gap-2" role="search">
             <label for="q" class="sr-only">Kata kunci pencarian</label>
             <input type="search" id="q" name="q" value="{{ $term }}" required maxlength="100"
                 placeholder="Cari di situs SMP Negeri 1 Pedan…"
-                class="flex-1 rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                class="input flex-1">
             <button type="submit"
-                class="rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                class="btn btn-primary">
                 Cari
             </button>
         </form>
@@ -50,7 +50,7 @@
                 @foreach ($groups as $label => $group)
                     @if ($group['items']->isNotEmpty())
                         <section class="mt-8" aria-label="Hasil {{ $label }}">
-                            <h2 class="mb-3 text-lg font-bold text-brand-900">{{ $label }} <span class="text-sm font-normal text-slate-400">({{ $group['items']->count() }})</span></h2>
+                            <h2 class="mb-3 text-lg font-display font-medium text-brand-900">{{ $label }} <span class="text-sm font-normal text-slate-400">({{ $group['items']->count() }})</span></h2>
                             <ul class="space-y-2">
                                 @foreach ($group['items'] as $item)
                                     <li>

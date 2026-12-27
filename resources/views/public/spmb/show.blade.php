@@ -14,7 +14,7 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         @if ($page)
             @if ($page->body)
                 <div class="prose max-w-3xl text-slate-700">{!! $page->body !!}</div>
@@ -34,12 +34,12 @@
 
         {{-- Contact CTA (PRD §6.10, §6.11) --}}
         <div class="mt-10 rounded-2xl bg-brand-700 p-8 text-center text-white">
-            <h2 class="text-xl font-bold">Ada pertanyaan soal SPMB?</h2>
+            <h2 class="text-xl font-display font-medium">Ada pertanyaan soal SPMB?</h2>
             <p class="mx-auto mt-2 max-w-xl text-brand-100">
                 Tim panitia penerimaan siswa baru siap membantu. Kirim pesan melalui formulir kontak.
             </p>
             <a href="{{ route('contact.show') }}"
-                class="mt-6 inline-block rounded-full bg-accent-400 px-6 py-3 font-semibold text-brand-900 hover:bg-accent-300">
+                class="btn btn-accent btn-lg mt-6">
                 Hubungi Panitia SPMB
             </a>
         </div>

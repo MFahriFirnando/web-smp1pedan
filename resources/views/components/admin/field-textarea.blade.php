@@ -30,7 +30,7 @@ Props:
         rows="{{ $rows }}"
         @required($required)
         aria-describedby="{{ $name }}-hint{{ $errors->has($name) ? ' '.$name.'-error' : '' }}"
-        {{ $attributes->merge(['class' => 'w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500']) }}>{{ old($name, $value) }}</textarea>
+        {{ $attributes->merge(['class' => 'textarea']) }}>{{ old($name, $value) }}</textarea>
 
     @if ($hint)
         <p id="{{ $name }}-hint" class="mt-1 text-xs text-slate-400">{{ $hint }}</p>

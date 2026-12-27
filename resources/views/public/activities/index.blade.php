@@ -12,15 +12,15 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         {{-- Upcoming events (PRD §6.7) --}}
         @if ($upcoming->isNotEmpty())
             <section class="mb-10" aria-labelledby="agenda-mendatang">
-                <h2 id="agenda-mendatang" class="mb-4 text-xl font-bold text-brand-900">Agenda Mendatang</h2>
+                <h2 id="agenda-mendatang" class="mb-4 text-xl font-display font-medium text-brand-900">Agenda Mendatang</h2>
                 <div class="grid gap-4 sm:grid-cols-3">
                     @foreach ($upcoming as $activity)
                         <a href="{{ route('activities.show', $activity) }}"
-                            class="rounded-xl border-l-4 border-accent-400 border border-sand-200 bg-white p-4 transition hover:shadow-md">
+                            class="card card-hover rounded-xl border-l-4 border-l-accent-400 p-4">
                             <time class="text-xs font-medium uppercase tracking-wide text-accent-600">
                                 {{ $activity->event_start_at?->translatedFormat('D, d M Y') }}
                             </time>
@@ -36,7 +36,7 @@
 
         {{-- Completed activity reports (PRD §6.7) --}}
         <section aria-labelledby="laporan-kegiatan">
-            <h2 id="laporan-kegiatan" class="mb-4 text-xl font-bold text-brand-900">Laporan Kegiatan</h2>
+            <h2 id="laporan-kegiatan" class="mb-4 text-xl font-display font-medium text-brand-900">Laporan Kegiatan</h2>
 
             @if ($completed->isNotEmpty())
                 <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

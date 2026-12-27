@@ -14,14 +14,13 @@
         ]"
     />
 
-    <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <article class="container-site max-w-4xl py-12 sm:py-16">
         <div class="mb-4 flex flex-wrap items-center gap-2 text-xs">
-            <span class="rounded-full px-2 py-0.5 font-medium
-                @class([
-                    'bg-rose-100 text-rose-700' => $announcement->priority->value === 'urgent',
-                    'bg-amber-100 text-amber-700' => $announcement->priority->value === 'important',
-                    'bg-brand-50 text-brand-700' => $announcement->priority->value === 'normal',
-                ])">
+            <span class="badge @class([
+                'bg-rose-50 text-rose-700' => $announcement->priority->value === 'urgent',
+                'bg-amber-50 text-amber-700' => $announcement->priority->value === 'important',
+                'bg-brand-50 text-brand-700' => $announcement->priority->value === 'normal',
+            ])">
                 {{ $announcement->priority->label() }}
             </span>
             @if ($announcement->published_at)
@@ -34,7 +33,7 @@
                 <span class="text-slate-400">· sampai {{ $announcement->expires_at->translatedFormat('d F Y') }}</span>
             @endif
             @if ($announcement->audience)
-                <span class="rounded-full bg-sand-100 px-2 py-0.5 text-slate-600">Untuk: {{ $announcement->audience }}</span>
+                <span class="badge badge-neutral">Untuk: {{ $announcement->audience }}</span>
             @endif
         </div>
 
@@ -42,8 +41,8 @@
 
         @if ($announcement->attachment)
             <a href="{{ $announcement->attachment->url() }}" target="_blank" rel="noopener"
-                class="mt-6 inline-flex items-center gap-2 rounded-full border border-brand-600 px-5 py-2.5 text-sm font-medium text-brand-700 hover:bg-brand-50">
-                <span aria-hidden="true">📎</span>
+                class="btn btn-secondary mt-6">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                 Unduh lampiran: {{ $announcement->attachment->name }}
             </a>
         @endif

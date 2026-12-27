@@ -9,7 +9,7 @@
     <form method="GET" action="{{ route('admin.audit-logs.index') }}" class="mb-5 flex flex-wrap items-center gap-2">
         <label for="action" class="sr-only">Filter aksi</label>
         <select id="action" name="action"
-            class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+            class="select"
             onchange="this.form.submit()">
             <option value="">Semua aksi</option>
             @foreach ($actions as $action)
@@ -19,7 +19,7 @@
             @endforeach
         </select>
 
-        <button type="submit" class="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700">
+        <button type="submit" class="btn btn-primary btn-sm">
             Filter
         </button>
 
@@ -30,7 +30,7 @@
         @endif
     </form>
 
-    <div class="overflow-x-auto rounded-xl border border-sand-200 bg-white">
+    <div class="card overflow-x-auto">
         <table class="w-full text-left text-sm">
             <thead class="border-b border-sand-200 bg-sand-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
@@ -48,7 +48,7 @@
                             {{ $log->created_at?->translatedFormat('d M Y H:i:s') }}
                         </td>
                         <td class="px-4 py-3">
-                            <span class="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700">
+                            <span class="badge badge-brand">
                                 {{ str($log->action)->replace('_', ' ')->title() }}
                             </span>
                         </td>

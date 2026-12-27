@@ -12,13 +12,13 @@
     </div>
 
     <div class="grid gap-6 lg:grid-cols-3">
-        <div class="rounded-xl border border-sand-200 bg-white p-6 lg:col-span-2">
+        <div class="card p-6 lg:col-span-2">
             @if ($gallery->cover)
                 <img src="{{ $gallery->cover->url() }}" alt="{{ $gallery->cover->alt_text ?: $gallery->title }}"
                     class="mb-4 w-full rounded-lg object-cover" loading="lazy">
             @endif
 
-            <h2 class="text-xl font-bold text-brand-900">{{ $gallery->title }}</h2>
+            <h2 class="text-xl font-display font-medium text-brand-900">{{ $gallery->title }}</h2>
 
             @if ($gallery->event_date)
                 <time class="mt-1 block text-sm text-slate-500">
@@ -46,7 +46,7 @@
             @endif
         </div>
 
-        <aside class="rounded-xl border border-sand-200 bg-white p-5 text-sm">
+        <aside class="card p-5 text-sm">
             <h3 class="font-semibold text-brand-900">Meta</h3>
             <dl class="mt-3 space-y-2">
                 <div class="flex justify-between gap-3">

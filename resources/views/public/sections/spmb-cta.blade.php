@@ -1,13 +1,31 @@
-{{-- SPMB call-to-action section (PRD §6.10) --}}
-<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <div class="rounded-xl bg-brand-600 p-8 text-center text-white">
-        <h3 class="text-xl font-bold">{{ $section->content_json['heading'] ?? 'Pendaftaran Siswa Baru' }}</h3>
-        @if (!empty($section->content_json['text']))
-            <p class="mx-auto mt-2 max-w-xl text-brand-100">{{ $section->content_json['text'] }}</p>
-        @endif
-        <a href="{{ route('contact.show') }}"
-            class="mt-6 inline-block rounded-full bg-accent-400 px-6 py-3 font-semibold text-brand-900 hover:bg-accent-300">
-            Hubungi Kami
-        </a>
+{{--
+SPMB call-to-action section (PRD §8.2, §8.7): a focused admission CTA on
+a deep brand panel — one dominant action, quiet supporting text.
+--}}
+@php
+    $heading = $section->content_json['heading'] ?? 'Pendaftaran Siswa Baru';
+    $text = $section->content_json['text'] ?? null;
+@endphp
+
+<section class="bg-white" aria-labelledby="spmb-heading-{{ $section->id }}">
+    <div class="container-site py-12 sm:py-14">
+        <div class="ruled-panel rounded-2xl bg-brand-800 px-8 py-10 text-white sm:px-12 sm:py-12">
+            <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                <div class="max-w-xl">
+                    <p class="text-xs font-semibold uppercase tracking-[0.08em] text-accent-300">SPMB</p>
+                    <h3 id="spmb-heading-{{ $section->id }}"
+                        class="mt-3 font-display text-2xl font-medium leading-snug text-white sm:text-3xl">
+                        {{ $heading }}
+                    </h3>
+                    @if (!empty($text))
+                        <p class="mt-3 leading-relaxed text-sand-200">{{ $text }}</p>
+                    @endif
+                </div>
+
+                <a href="{{ route('contact.show') }}" class="btn btn-accent btn-lg shrink-0">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
     </div>
 </section>

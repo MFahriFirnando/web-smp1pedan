@@ -12,12 +12,12 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         @if ($galleries->isNotEmpty())
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($galleries as $gallery)
                     <a href="{{ route('galleries.show', $gallery) }}"
-                        class="group overflow-hidden rounded-xl border border-sand-200 bg-white transition hover:shadow-md">
+                        class="card card-hover group block overflow-hidden">
                         @if ($gallery->cover)
                             <img src="{{ $gallery->cover->url() }}" alt="{{ $gallery->cover->alt_text ?: $gallery->title }}"
                                 class="h-48 w-full object-cover transition group-hover:scale-[1.02]" loading="lazy">

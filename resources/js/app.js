@@ -1,16 +1,71 @@
 /**
- * Public site behaviours (PRD §11): mobile drawer navigation, gallery
- * lightbox, and share controls — progressive enhancement only; every
- * feature works without JavaScript.
+ * Public site and admin CMS behaviours (Frontend UI/UX PRD §9, §11).
+ *
+ * Progressive enhancement only: every feature degrades gracefully —
+ * navigation, forms, and content remain fully usable without JavaScript.
+ * Vanilla JS keeps the bundle small; no animation libraries are used.
  */
-document.addEventListener('alpine:init', () => {
-    // Placeholder for future Alpine.js usage; behaviours below use
-    // vanilla JS so they work without the framework.
-});
+
+/* Mark the document as JS-enhanced so CSS can opt into reveal states
+ * without hiding content when JavaScript is unavailable. */
+document.documentElement.classList.add('js');
 
 /**
- * Mobile navigation drawer with visible close control, Escape-to-close,
- * and focus management (PRD §11.4, PUB-005).
+ * Lock body scroll while an overlay (drawer, lightbox) is open.
+ * @param {boolean} lock
+ */
+function lockScroll(lock) {
+    document.body.classList.toggle('overflow-hidden', lock);
+}
+
+/**
+ * Keep keyboard focus inside a container while it is open.
+ * @param {HTMLElement} container
+ * @returns {() => void} disposer that removes the listener
+ */
+function trapFocus(container) {
+    const selector = [
+        'a[href]',
+        'button:not([disabled])',
+        'input:not([disabled])',
+        'select:not([disabled])',
+        'textarea:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])',
+    ].join(',');
+
+    const handler = (event) => {
+        if (event.key !== 'Tab') {
+            return;
+        }
+
+        const focusable = Array.from(container.querySelectorAll(selector)).filter(
+            (el) => el.offsetParent !== null || el === document.activeElement
+        );
+
+        if (focusable.length === 0) {
+            return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    };
+
+    container.addEventListener('keydown', handler);
+
+    return () => container.removeEventListener('keydown', handler);
+}
+
+/**
+ * Mobile navigation drawer with a backdrop, scroll containment, Escape
+ * support, focus trapping, and focus restoration (PRD §8.1, §11).
  */
 function initDrawer() {
     const toggle = document.querySelector('[data-drawer-toggle]');
@@ -22,17 +77,37 @@ function initDrawer() {
 
     const closeBtn = drawer.querySelector('[data-drawer-close]');
 
+    /* A quiet backdrop that closes the drawer on click. */
+    const backdrop = document.createElement('div');
+    backdrop.className =
+        'fixed inset-0 z-40 hidden bg-brand-900/40 opacity-0 transition-opacity duration-200';
+    backdrop.setAttribute('aria-hidden', 'true');
+    drawer.parentElement?.appendChild(backdrop);
+
+    let releaseTrap = null;
+
     const open = () => {
         drawer.classList.remove('hidden');
         drawer.classList.add('flex');
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => backdrop.classList.add('opacity-100'));
         toggle.setAttribute('aria-expanded', 'true');
-        closeBtn?.focus();
+        lockScroll(true);
+        releaseTrap = trapFocus(drawer);
+        (closeBtn ?? drawer).focus();
     };
 
     const close = () => {
         drawer.classList.add('hidden');
         drawer.classList.remove('flex');
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0');
+        /* Wait for the fade before hiding the backdrop. */
+        window.setTimeout(() => backdrop.classList.add('hidden'), 200);
         toggle.setAttribute('aria-expanded', 'false');
+        lockScroll(false);
+        releaseTrap?.();
+        releaseTrap = null;
         toggle.focus();
     };
 
@@ -41,6 +116,7 @@ function initDrawer() {
     });
 
     closeBtn?.addEventListener('click', close);
+    backdrop.addEventListener('click', close);
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !drawer.classList.contains('hidden')) {
@@ -50,11 +126,78 @@ function initDrawer() {
 }
 
 /**
- * Gallery lightbox (PRD §6.9, §11.5): click any item marked
- * [data-lightbox] to open a full-size overlay with keyboard support.
+ * Desktop navigation dropdowns (PRD §8.1): pointer, click/tap, and
+ * keyboard operation with visible expanded states. Hover opens the menu
+ * for pointer users; Enter/Space and click toggle it for everyone.
+ */
+function initDropdowns() {
+    document.querySelectorAll('[data-dropdown]').forEach((wrapper) => {
+        const button = wrapper.querySelector('[data-dropdown-button]');
+        const panel = wrapper.querySelector('[data-dropdown-panel]');
+
+        if (!button || !panel) {
+            return;
+        }
+
+        const setState = (open) => {
+            button.setAttribute('aria-expanded', String(open));
+            panel.classList.toggle('invisible', !open);
+            panel.classList.toggle('opacity-0', !open);
+            panel.classList.toggle('visible', open);
+            panel.classList.toggle('opacity-100', open);
+            wrapper.classList.toggle('is-open', open);
+        };
+
+        setState(false);
+
+        /* Pointer intent: open on hover, close when the pointer leaves. */
+        wrapper.addEventListener('mouseenter', () => setState(true));
+        wrapper.addEventListener('mouseleave', () => setState(false));
+
+        /* Click/tap and keyboard activation toggle the menu. */
+        button.addEventListener('click', () => {
+            const open = button.getAttribute('aria-expanded') === 'true';
+            setState(!open);
+        });
+
+        /* Escape closes the menu and returns focus to its trigger. */
+        wrapper.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+                setState(false);
+                button.focus();
+            }
+        });
+
+        /* Close when focus or pointer moves away from the wrapper. */
+        wrapper.addEventListener('focusout', (event) => {
+            if (!wrapper.contains(event.relatedTarget)) {
+                setState(false);
+            }
+        });
+    });
+
+    /* Clicking anywhere else closes open menus. */
+    document.addEventListener('click', (event) => {
+        document.querySelectorAll('[data-dropdown]').forEach((wrapper) => {
+            if (!wrapper.contains(event.target)) {
+                const button = wrapper.querySelector('[data-dropdown-button]');
+                button?.setAttribute('aria-expanded', 'false');
+                const panel = wrapper.querySelector('[data-dropdown-panel]');
+                panel?.classList.add('invisible', 'opacity-0');
+                panel?.classList.remove('visible', 'opacity-100');
+                wrapper.classList.remove('is-open');
+            }
+        });
+    });
+}
+
+/**
+ * Gallery lightbox (PRD §8.6, §11): full-size overlay with previous/next
+ * navigation, captions, keyboard support, focus trapping, focus
+ * restoration, and body scroll locking.
  */
 function initLightbox() {
-    const items = document.querySelectorAll('[data-lightbox]');
+    const items = Array.from(document.querySelectorAll('[data-lightbox]'));
 
     if (items.length === 0) {
         return;
@@ -62,21 +205,39 @@ function initLightbox() {
 
     const overlay = document.createElement('div');
     overlay.className =
-        'fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/90 p-4';
+        'fixed inset-0 z-50 hidden items-center justify-center bg-brand-900/95 p-4 opacity-0 transition-opacity duration-200 sm:p-8';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Pratinjau gambar');
+    overlay.setAttribute('aria-label', 'Pratinjau gambar galeri');
     overlay.innerHTML = `
         <button type="button" data-lightbox-close
-            class="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            class="absolute end-4 top-4 z-10 rounded-lg bg-white/10 p-2.5 text-white transition-colors duration-150 hover:bg-white/20"
             aria-label="Tutup pratinjau">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M18 6 6 18M6 6l12 12" />
             </svg>
         </button>
-        <figure class="max-h-full max-w-4xl">
-            <img data-lightbox-image src="" alt="" class="max-h-[85vh] w-auto rounded-lg object-contain" />
-            <figcaption data-lightbox-caption class="mt-3 text-center text-sm text-slate-200"></figcaption>
+        <button type="button" data-lightbox-prev
+            class="absolute start-2 top-1/2 z-10 -translate-y-1/2 rounded-lg bg-white/10 p-2.5 text-white transition-colors duration-150 hover:bg-white/20 sm:start-4"
+            aria-label="Gambar sebelumnya">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+            </svg>
+        </button>
+        <button type="button" data-lightbox-next
+            class="absolute end-2 top-1/2 z-10 -translate-y-1/2 rounded-lg bg-white/10 p-2.5 text-white transition-colors duration-150 hover:bg-white/20 sm:end-4"
+            aria-label="Gambar berikutnya">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+            </svg>
+        </button>
+        <figure class="flex max-h-full max-w-5xl flex-col items-center">
+            <img data-lightbox-image src="" alt=""
+                class="max-h-[80vh] w-auto max-w-full rounded-lg object-contain" />
+            <figcaption class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm text-sand-200">
+                <span data-lightbox-caption></span>
+                <span data-lightbox-counter class="text-xs tabular-nums text-sand-300"></span>
+            </figcaption>
         </figure>
     `;
 
@@ -84,36 +245,75 @@ function initLightbox() {
 
     const image = overlay.querySelector('[data-lightbox-image]');
     const caption = overlay.querySelector('[data-lightbox-caption]');
+    const counter = overlay.querySelector('[data-lightbox-counter]');
     const closeBtn = overlay.querySelector('[data-lightbox-close]');
+    const prevBtn = overlay.querySelector('[data-lightbox-prev]');
+    const nextBtn = overlay.querySelector('[data-lightbox-next]');
 
-    const open = (src, alt, text) => {
-        image.setAttribute('src', src);
-        image.setAttribute('alt', alt || 'Gambar galeri');
-        caption.textContent = text ?? '';
+    const slides = items.map((item) => {
+        const img = item.querySelector('img');
+
+        return {
+            src: item.getAttribute('data-lightbox') || img?.getAttribute('src') || '',
+            alt: img?.getAttribute('alt') || 'Gambar galeri',
+            caption: item.getAttribute('data-lightbox-caption') ?? '',
+            trigger: item,
+        };
+    });
+
+    let current = 0;
+    let releaseTrap = null;
+
+    const render = () => {
+        const slide = slides[current];
+        image.setAttribute('src', slide.src);
+        image.setAttribute('alt', slide.alt);
+        caption.textContent = slide.caption;
+        counter.textContent = `${current + 1} / ${slides.length}`;
+
+        const multiple = slides.length > 1;
+        prevBtn.classList.toggle('hidden', !multiple);
+        nextBtn.classList.toggle('hidden', !multiple);
+    };
+
+    const show = (index) => {
+        current = (index + slides.length) % slides.length;
+        render();
+    };
+
+    const open = (index) => {
+        show(index);
         overlay.classList.remove('hidden');
         overlay.classList.add('flex');
+        requestAnimationFrame(() => overlay.classList.add('opacity-100'));
+        lockScroll(true);
+        releaseTrap = trapFocus(overlay);
         closeBtn.focus();
     };
 
     const close = () => {
-        overlay.classList.add('hidden');
+        overlay.classList.remove('opacity-100');
+        overlay.classList.add('opacity-0');
         overlay.classList.remove('flex');
+        overlay.classList.add('hidden');
+        lockScroll(false);
+        releaseTrap?.();
+        releaseTrap = null;
+        slides[current]?.trigger.focus();
     };
 
-    items.forEach((item) => {
+    items.forEach((item, index) => {
         item.addEventListener('click', (event) => {
             event.preventDefault();
-            const img = item.querySelector('img');
-            open(
-                item.getAttribute('data-lightbox') || img?.getAttribute('src') || '',
-                img?.getAttribute('alt') ?? '',
-                item.getAttribute('data-lightbox-caption') ?? '',
-            );
+            open(index);
         });
     });
 
     closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => show(current - 1));
+    nextBtn.addEventListener('click', () => show(current + 1));
 
+    /* Clicking the backdrop (but not the figure) closes the preview. */
     overlay.addEventListener('click', (event) => {
         if (event.target === overlay) {
             close();
@@ -121,15 +321,23 @@ function initLightbox() {
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !overlay.classList.contains('hidden')) {
+        if (overlay.classList.contains('hidden')) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
             close();
+        } else if (event.key === 'ArrowLeft') {
+            show(current - 1);
+        } else if (event.key === 'ArrowRight') {
+            show(current + 1);
         }
     });
 }
 
 /**
- * Share controls (PRD §7.4, §11.5): native share when available,
- * clipboard fallback otherwise.
+ * Share controls (PRD §8.5): native share when available, clipboard
+ * fallback otherwise, with visible button feedback.
  */
 function initShare() {
     document.querySelectorAll('[data-share]').forEach((button) => {
@@ -150,7 +358,8 @@ function initShare() {
                 await navigator.clipboard.writeText(url);
                 const original = button.textContent;
                 button.textContent = 'Tautan disalin';
-                setTimeout(() => {
+                button.setAttribute('aria-live', 'polite');
+                window.setTimeout(() => {
                     button.textContent = original;
                 }, 2000);
             } catch {
@@ -161,8 +370,71 @@ function initShare() {
     });
 }
 
+/**
+ * One-time scroll reveal for selected non-critical sections (PRD §9.1).
+ * Content stays visible when JavaScript is disabled; the observer only
+ * adds the reveal state.
+ */
+function initReveal() {
+    const targets = document.querySelectorAll('[data-reveal]');
+
+    if (targets.length === 0 || !('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-revealed'));
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.05 }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+}
+
+/**
+ * Subtle sticky-header surface change after scrolling (PRD §9.1): a
+ * hairline shadow appears once the page leaves the top; no layout shift.
+ */
+function initStickyHeader() {
+    const header = document.querySelector('[data-sticky-header]');
+
+    if (!header) {
+        return;
+    }
+
+    let ticking = false;
+
+    const update = () => {
+        header.classList.toggle('shadow-[0_1px_2px_rgba(15,31,48,0.08)]', window.scrollY > 8);
+        ticking = false;
+    };
+
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        },
+        { passive: true }
+    );
+
+    update();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initDrawer();
+    initDropdowns();
     initLightbox();
     initShare();
+    initReveal();
+    initStickyHeader();
 });

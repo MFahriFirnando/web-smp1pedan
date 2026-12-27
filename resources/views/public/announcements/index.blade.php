@@ -12,21 +12,20 @@
         ]"
     />
 
-    <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         {{-- Current announcements (PRD §6.8) --}}
         @if ($current->isNotEmpty())
             <ul class="space-y-4">
                 @foreach ($current as $announcement)
                     <li>
                         <a href="{{ route('announcements.show', $announcement) }}"
-                            class="block rounded-xl border border-sand-200 bg-white p-5 transition hover:border-brand-300 hover:shadow-sm">
+                            class="card card-hover block p-5">
                             <div class="flex flex-wrap items-center gap-2 text-xs">
-                                <span class="rounded-full px-2 py-0.5 font-medium
-                                    @class([
-                                        'bg-rose-100 text-rose-700' => $announcement->priority->value === 'urgent',
-                                        'bg-amber-100 text-amber-700' => $announcement->priority->value === 'important',
-                                        'bg-brand-50 text-brand-700' => $announcement->priority->value === 'normal',
-                                    ])">
+                                <span class="badge @class([
+                                    'bg-rose-50 text-rose-700' => $announcement->priority->value === 'urgent',
+                                    'bg-amber-50 text-amber-700' => $announcement->priority->value === 'important',
+                                    'bg-brand-50 text-brand-700' => $announcement->priority->value === 'normal',
+                                ])">
                                     {{ $announcement->priority->label() }}
                                 </span>
                                 @if ($announcement->published_at)
@@ -55,7 +54,7 @@
         {{-- Expired notices (PRD §6.8 archive area) --}}
         @if ($expired->isNotEmpty())
             <section class="mt-12" aria-labelledby="pengumuman-arsip">
-                <h2 id="pengumuman-arsip" class="mb-4 text-lg font-bold text-brand-900">Pengumuman Arsip (kedaluwarsa)</h2>
+                <h2 id="pengumuman-arsip" class="mb-4 text-lg font-display font-medium text-brand-900">Pengumuman Arsip (kedaluwarsa)</h2>
                 <ul class="space-y-2">
                     @foreach ($expired as $announcement)
                         <li>

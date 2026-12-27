@@ -13,7 +13,7 @@
         ]"
     />
 
-    <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div class="container-site max-w-4xl py-12 sm:py-16">
         <dl class="divide-y divide-sand-200 rounded-xl border border-sand-200 bg-white">
             @php
                 $fields = [
@@ -43,9 +43,9 @@
                 <dt class="w-48 shrink-0 text-sm font-semibold text-brand-800">Status verifikasi</dt>
                 <dd class="text-sm">
                     @if ($school?->isVerified())
-                        <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-700">Terverifikasi</span>
+                        <span class="badge badge-success">Terverifikasi</span>
                     @else
-                        <span class="rounded-full bg-amber-100 px-2 py-0.5 text-amber-700">Belum terverifikasi</span>
+                        <span class="badge badge-warning">Belum terverifikasi</span>
                     @endif
                 </dd>
             </div>

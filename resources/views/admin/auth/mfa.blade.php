@@ -17,7 +17,7 @@
             <input type="text" id="code" name="code" value="{{ old('code') }}" required autofocus
                 inputmode="text" autocomplete="one-time-code" maxlength="20"
                 placeholder="123456 atau kode pemulihan"
-                class="w-full rounded-md border-sand-300 text-center font-mono text-lg tracking-widest focus:border-brand-500 focus:ring-brand-500"
+                class="input text-center font-mono text-lg tracking-widest"
                 @error('code') aria-invalid="true" aria-describedby="code-error" @enderror>
             @error('code')
                 <p id="code-error" class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -25,7 +25,7 @@
         </div>
 
         <button type="submit"
-            class="w-full rounded-md bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+            class="btn btn-primary w-full">
             Verifikasi & Masuk
         </button>
     </form>

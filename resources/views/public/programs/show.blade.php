@@ -13,7 +13,7 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         <div class="grid gap-8 lg:grid-cols-3">
             <div class="lg:col-span-2">
                 @if ($program->cover)
@@ -42,7 +42,7 @@
 
             <aside class="space-y-4">
                 <div class="rounded-xl border border-sand-200 bg-white p-5">
-                    <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Detail Program</h2>
+                    <h2 class="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">Detail Program</h2>
                     <dl class="mt-3 space-y-3 text-sm">
                         <div>
                             <dt class="font-medium text-slate-500">Fase</dt>

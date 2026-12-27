@@ -13,7 +13,7 @@
         ]"
     />
 
-    <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div class="container-site max-w-4xl py-12 sm:py-16">
         @if ($page?->body)
             <div class="prose max-w-none text-slate-700">{!! $page->body !!}</div>
         @else

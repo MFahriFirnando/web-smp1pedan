@@ -7,7 +7,7 @@
         <form method="GET" action="{{ route('admin.content.achievements.index') }}" class="flex flex-wrap items-center gap-2">
             <label for="status" class="sr-only">Filter status</label>
             <select id="status" name="status"
-                class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                class="select"
                 onchange="this.form.submit()">
                 <option value="">Semua status</option>
                 @foreach ($statuses as $status)
@@ -19,7 +19,7 @@
 
             <label for="level" class="sr-only">Filter tingkat</label>
             <select id="level" name="level"
-                class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                class="select"
                 onchange="this.form.submit()">
                 <option value="">Semua tingkat</option>
                 @foreach ($levels as $level)
@@ -31,20 +31,20 @@
 
             <label for="q" class="sr-only">Cari prestasi</label>
             <input type="search" id="q" name="q" value="{{ request('q') }}" placeholder="Cari judul…"
-                class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                class="select">
 
-            <button type="submit" class="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700">
+            <button type="submit" class="btn btn-primary btn-sm">
                 Filter
             </button>
         </form>
 
         <a href="{{ route('admin.content.achievements.create') }}"
-            class="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+            class="btn btn-primary">
             + Prestasi Baru
         </a>
     </div>
 
-    <div class="overflow-x-auto rounded-xl border border-sand-200 bg-white">
+    <div class="card overflow-x-auto">
         <table class="w-full text-left text-sm">
             <thead class="border-b border-sand-200 bg-sand-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
@@ -69,9 +69,9 @@
                         <td class="px-4 py-3 text-slate-600">{{ $achievement->year ?? '—' }}</td>
                         <td class="px-4 py-3">
                             @if ($achievement->isVerified())
-                                <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">Terverifikasi</span>
+                                <span class="badge badge-success">Terverifikasi</span>
                             @else
-                                <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-700">Belum</span>
+                                <span class="badge badge-warning">Belum</span>
                             @endif
                         </td>
                         <td class="px-4 py-3"><x-admin.status-badge :status="$achievement->status" /></td>

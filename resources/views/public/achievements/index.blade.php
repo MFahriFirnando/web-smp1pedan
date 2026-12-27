@@ -12,13 +12,13 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         {{-- Filters (PRD §6.6): level and year --}}
         <form method="GET" action="{{ route('achievements.index') }}" class="mb-8 flex flex-wrap items-center gap-3">
             <div class="flex items-center gap-2">
                 <label for="level" class="text-sm font-medium text-slate-700">Tingkat:</label>
                 <select id="level" name="level"
-                    class="rounded-md border-sand-300 bg-white text-sm focus:border-brand-500 focus:ring-brand-500">
+                    class="select">
                     <option value="">Semua tingkat</option>
                     @foreach ($levels as $level)
                         <option value="{{ $level->value }}" @selected($selectedLevel === $level->value)>{{ $level->label() }}</option>
@@ -29,7 +29,7 @@
             <div class="flex items-center gap-2">
                 <label for="year" class="text-sm font-medium text-slate-700">Tahun:</label>
                 <select id="year" name="year"
-                    class="rounded-md border-sand-300 bg-white text-sm focus:border-brand-500 focus:ring-brand-500">
+                    class="select">
                     <option value="">Semua tahun</option>
                     @foreach ($years as $year)
                         <option value="{{ $year }}" @selected($selectedYear == $year)>{{ $year }}</option>
@@ -37,7 +37,7 @@
                 </select>
             </div>
 
-            <button type="submit" class="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+            <button type="submit" class="btn btn-primary btn-sm">
                 Terapkan filter
             </button>
 
@@ -51,10 +51,10 @@
         @if ($achievements->isNotEmpty())
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($achievements as $achievement)
-                    <article class="rounded-xl border border-sand-200 bg-white p-5 transition hover:border-brand-300 hover:shadow-md">
+                    <article class="card card-hover p-5">
                         <a href="{{ route('achievements.show', $achievement) }}">
                             <div class="flex flex-wrap items-center gap-2 text-xs">
-                                <span class="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
+                                <span class="badge badge-brand">
                                     {{ $achievement->level->label() }}
                                 </span>
                                 @if ($achievement->year)

@@ -4,70 +4,168 @@
 
 @section('content')
     {{-- Homepage composition (PRD §6.2, §8.4): editorial sections driven
-         by CMS page sections, followed by dynamic content modules. --}}
+         by CMS page sections, followed by dynamic content modules. Each
+         module uses a distinct composition so the page never reads as
+         one repeated card grid. --}}
     @if ($homepage)
         @foreach ($homepage->sections as $section)
-            <x-public.section :section="$section" />
+            <x-public.section :section="$section" :school="$school" :index="$loop->index + 1" />
         @endforeach
     @endif
 
-    {{-- Latest published activities (PRD §6.7, §7): one source of truth --}}
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="kegiatan-terbaru">
-        <div class="mb-6 flex items-end justify-between gap-4">
-            <div>
-                <h2 id="kegiatan-terbaru" class="text-2xl font-bold text-brand-900">Kegiatan Terbaru</h2>
-                <p class="mt-1 text-sm text-slate-500">Laporan kegiatan sekolah yang baru diterbitkan.</p>
+    {{-- Latest published activities (PRD §6.7): a lead story plus a
+         quiet list — an editorial spread, not four identical cards. --}}
+    <section class="border-b border-sand-200 bg-white" data-reveal aria-labelledby="kegiatan-terbaru">
+        <div class="container-site py-14 sm:py-16">
+            <div class="flex items-end justify-between gap-4">
+                <div>
+                    <p class="eyebrow">Kegiatan</p>
+                    <h2 id="kegiatan-terbaru" class="text-section mt-3">Kegiatan Terbaru</h2>
+                </div>
+                <a href="{{ route('activities.index') }}" class="btn btn-ghost btn-sm shrink-0">
+                    Semua kegiatan
+                    <span aria-hidden="true">→</span>
+                </a>
             </div>
-            <a href="{{ route('activities.index') }}" class="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-800">
-                Semua kegiatan →
-            </a>
-        </div>
 
-        @if ($activities->isNotEmpty())
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($activities as $activity)
-                    <x-public.content-card
-                        :title="$activity->title"
-                        :url="route('activities.show', $activity)"
-                        :summary="$activity->summary"
-                        :date="$activity->published_at?->translatedFormat('d F Y')"
-                        :category="$activity->category?->name"
-                        :image="$activity->cover"
-                    />
-                @endforeach
-            </div>
-        @else
-            <p class="rounded-xl border border-dashed border-sand-300 bg-white p-8 text-center text-slate-500">
-                Belum ada kegiatan yang diterbitkan.
-            </p>
-        @endif
+            @if ($activities->isNotEmpty())
+                <div class="mt-8 grid gap-8 lg:grid-cols-12">
+                    @foreach ($activities as $activity)
+                        @if ($loop->first)
+                            {{-- Lead story: image on top, generous title --}}
+                            <article class="card card-hover group overflow-hidden lg:col-span-7">
+                                <a href="{{ route('activities.show', $activity) }}" class="block overflow-hidden">
+                                    @if ($activity->cover)
+                                        <img src="{{ $activity->cover->url() }}"
+                                            alt="{{ $activity->cover->alt_text ?: $activity->title }}"
+                                            class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                                            loading="lazy">
+                                    @else
+                                        <div class="flex aspect-[16/9] w-full items-center justify-center bg-brand-50 text-brand-300"
+                                            aria-hidden="true">
+                                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.5">
+                                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                                <circle cx="9" cy="9" r="2" />
+                                                <path d="m21 15-3.5-3.5L9 20" />
+                                            </svg>
+                                        </div>
+                                    @endif
+                                </a>
+                                <div class="p-6">
+                                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                                        @if ($activity->category)
+                                            <span class="badge badge-brand">{{ $activity->category->name }}</span>
+                                        @endif
+                                        @if ($activity->published_at)
+                                            <time class="text-slate-500">
+                                                {{ $activity->published_at->translatedFormat('d F Y') }}
+                                            </time>
+                                        @endif
+                                    </div>
+                                    <h3 class="mt-3 font-display text-2xl font-medium leading-snug text-brand-900">
+                                        <a href="{{ route('activities.show', $activity) }}"
+                                            class="transition-colors duration-150 hover:text-brand-600">
+                                            {{ $activity->title }}
+                                        </a>
+                                    </h3>
+                                    @if ($activity->summary)
+                                        <p class="mt-2.5 leading-relaxed text-slate-600">
+                                            {{ \Illuminate\Support\Str::limit($activity->summary, 180) }}
+                                        </p>
+                                    @endif
+                                </div>
+                            </article>
+                        @else
+                            {{-- Supporting items: compact rows with a small thumb --}}
+                            <div class="lg:col-span-5">
+                                <ul class="divide-y divide-sand-100">
+                                    @foreach ($activities->slice($loop->index)->take(3) as $sub)
+                                        <li>
+                                            <a href="{{ route('activities.show', $sub) }}"
+                                                class="group flex gap-4 py-4 transition-colors duration-150 hover:bg-sand-50">
+                                                @if ($sub->cover)
+                                                    <img src="{{ $sub->cover->url() }}"
+                                                        alt="{{ $sub->cover->alt_text ?: $sub->title }}"
+                                                        class="h-16 w-16 shrink-0 rounded-lg object-cover"
+                                                        loading="lazy">
+                                                @else
+                                                    <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-300"
+                                                        aria-hidden="true">
+                                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                                            stroke="currentColor" stroke-width="1.5">
+                                                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                                                            <circle cx="9" cy="9" r="2" />
+                                                            <path d="m21 15-3.5-3.5L9 20" />
+                                                        </svg>
+                                                    </span>
+                                                @endif
+                                                <span class="min-w-0">
+                                                    <span class="block text-xs text-slate-500">
+                                                        {{ $sub->published_at?->translatedFormat('d F Y') }}
+                                                    </span>
+                                                    <span class="mt-1 block font-display text-base font-medium leading-snug text-brand-900 transition-colors duration-150 group-hover:text-brand-600">
+                                                        {{ $sub->title }}
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+            @else
+                <p class="mt-8 rounded-xl border border-dashed border-sand-300 bg-white p-8 text-center text-slate-500">
+                    Belum ada kegiatan yang diterbitkan.
+                </p>
+            @endif
+        </div>
     </section>
 
-    {{-- Current announcements (PRD §6.8): time-bound notices --}}
+    {{-- Current announcements (PRD §6.8): a noticeboard of rows with
+         priority labels — not cards, because these are time-bound
+         official notices. --}}
     @if ($announcements->isNotEmpty())
-        <section class="border-y border-sand-200 bg-white" aria-labelledby="pengumuman-terkini">
-            <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-                <div class="mb-6 flex items-end justify-between gap-4">
-                    <h2 id="pengumuman-terkini" class="text-2xl font-bold text-brand-900">Pengumuman Resmi</h2>
-                    <a href="{{ route('announcements.index') }}" class="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-800">
-                        Semua pengumuman →
+        <section class="border-b border-sand-200 bg-sand-50" data-reveal aria-labelledby="pengumuman-terkini">
+            <div class="container-site py-14 sm:py-16">
+                <div class="flex items-end justify-between gap-4">
+                    <div>
+                        <p class="eyebrow">Informasi Resmi</p>
+                        <h2 id="pengumuman-terkini" class="text-section mt-3">Pengumuman Resmi</h2>
+                    </div>
+                    <a href="{{ route('announcements.index') }}" class="btn btn-ghost btn-sm shrink-0">
+                        Semua pengumuman
+                        <span aria-hidden="true">→</span>
                     </a>
                 </div>
-                <ul class="grid gap-4 md:grid-cols-3">
+
+                <ul class="card mt-8 divide-y divide-sand-100 overflow-hidden">
                     @foreach ($announcements as $announcement)
                         <li>
                             <a href="{{ route('announcements.show', $announcement) }}"
-                                class="block h-full rounded-xl border border-sand-200 p-5 transition hover:border-brand-300 hover:shadow-sm">
-                                <div class="flex flex-wrap items-center gap-2 text-xs">
-                                    <span class="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
+                                class="group flex flex-col gap-2 p-5 transition-colors duration-150 hover:bg-brand-50/60 sm:flex-row sm:items-center sm:gap-6">
+                                <div class="flex shrink-0 items-center gap-3 sm:w-44 sm:flex-col sm:items-start sm:gap-1">
+                                    <span class="{{ $announcement->priority->value === 'urgent' ? 'badge badge-danger' : 'badge badge-brand' }}">
                                         {{ $announcement->priority->label() }}
                                     </span>
-                                    <time class="text-slate-500">{{ $announcement->published_at?->translatedFormat('d F Y') }}</time>
+                                    @if ($announcement->published_at)
+                                        <time class="text-xs text-slate-500">
+                                            {{ $announcement->published_at->translatedFormat('d M Y') }}
+                                        </time>
+                                    @endif
                                 </div>
-                                <h3 class="mt-2 font-semibold leading-snug text-brand-900">{{ $announcement->title }}</h3>
-                                <p class="mt-1 line-clamp-2 text-sm text-slate-600">
-                                    {{ \Illuminate\Support\Str::limit(strip_tags($announcement->body), 120) }}
-                                </p>
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="font-display text-lg font-medium leading-snug text-brand-900">
+                                        {{ $announcement->title }}
+                                    </h3>
+                                    <p class="mt-1 line-clamp-1 text-sm text-slate-600">
+                                        {{ \Illuminate\Support\Str::limit(strip_tags($announcement->body), 140) }}
+                                    </p>
+                                </div>
+                                <span aria-hidden="true"
+                                    class="hidden shrink-0 text-brand-400 transition-transform duration-150 group-hover:translate-x-0.5 sm:block">→</span>
                             </a>
                         </li>
                     @endforeach
@@ -76,43 +174,63 @@
         </section>
     @endif
 
-    {{-- Featured achievements (PRD §6.6): structured records --}}
+    {{-- Featured achievements (PRD §6.6): structured records shown as a
+         simple ledger — level, title, year — with an editorial number
+         column. --}}
     @if ($achievements->isNotEmpty())
-        <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="prestasi-unggulan">
-            <div class="mb-6 flex items-end justify-between gap-4">
-                <h2 id="prestasi-unggulan" class="text-2xl font-bold text-brand-900">Prestasi Terbaru</h2>
-                <a href="{{ route('achievements.index') }}" class="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-800">
-                    Semua prestasi →
-                </a>
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($achievements as $achievement)
-                    <a href="{{ route('achievements.show', $achievement) }}"
-                        class="rounded-xl border border-sand-200 bg-white p-5 transition hover:border-brand-300 hover:shadow-sm">
-                        <span class="inline-block rounded-full bg-accent-400/20 px-2 py-0.5 text-xs font-medium text-accent-600">
-                            {{ $achievement->level->label() }}
-                        </span>
-                        <h3 class="mt-2 font-semibold leading-snug text-brand-900">{{ $achievement->title }}</h3>
-                        @if ($achievement->year)
-                            <p class="mt-1 text-sm text-slate-500">Tahun {{ $achievement->year }}</p>
-                        @endif
+        <section class="border-b border-sand-200 bg-white" data-reveal aria-labelledby="prestasi-unggulan">
+            <div class="container-site py-14 sm:py-16">
+                <div class="flex items-end justify-between gap-4">
+                    <div>
+                        <p class="eyebrow">Rekor Sekolah</p>
+                        <h2 id="prestasi-unggulan" class="text-section mt-3">Prestasi Terbaru</h2>
+                    </div>
+                    <a href="{{ route('achievements.index') }}" class="btn btn-ghost btn-sm shrink-0">
+                        Semua prestasi
+                        <span aria-hidden="true">→</span>
                     </a>
-                @endforeach
+                </div>
+
+                <ol class="mt-8 space-y-px overflow-hidden rounded-xl border border-sand-200">
+                    @foreach ($achievements as $achievement)
+                        <li>
+                            <a href="{{ route('achievements.show', $achievement) }}"
+                                class="group flex items-baseline gap-4 bg-white px-5 py-4 transition-colors duration-150 hover:bg-brand-50/60 sm:gap-8 sm:px-6">
+                                <span class="font-display text-sm font-medium text-accent-600" aria-hidden="true">
+                                    {{ str_pad((string) $loop->index + 1, 2, '0', STR_PAD_LEFT) }}
+                                </span>
+                                <span class="badge badge-neutral shrink-0">{{ $achievement->level->label() }}</span>
+                                <span class="min-w-0 flex-1 font-display text-base font-medium leading-snug text-brand-900 transition-colors duration-150 group-hover:text-brand-600 sm:text-lg">
+                                    {{ $achievement->title }}
+                                </span>
+                                @if ($achievement->year)
+                                    <span class="shrink-0 text-sm tabular-nums text-slate-500">{{ $achievement->year }}</span>
+                                @endif
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
             </div>
         </section>
     @endif
 
-    {{-- Latest news (PRD §6.8) --}}
+    {{-- Latest news (PRD §6.8): reuses the shared content card for a
+         consistent archive entry rhythm. --}}
     @if ($posts->isNotEmpty())
-        <section class="border-t border-sand-200 bg-white" aria-labelledby="berita-terbaru">
-            <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-                <div class="mb-6 flex items-end justify-between gap-4">
-                    <h2 id="berita-terbaru" class="text-2xl font-bold text-brand-900">Berita Sekolah</h2>
-                    <a href="{{ route('posts.index') }}" class="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-800">
-                        Semua berita →
+        <section class="border-b border-sand-200 bg-sand-50" data-reveal aria-labelledby="berita-terbaru">
+            <div class="container-site py-14 sm:py-16">
+                <div class="flex items-end justify-between gap-4">
+                    <div>
+                        <p class="eyebrow">Kabar Sekolah</p>
+                        <h2 id="berita-terbaru" class="text-section mt-3">Berita Sekolah</h2>
+                    </div>
+                    <a href="{{ route('posts.index') }}" class="btn btn-ghost btn-sm shrink-0">
+                        Semua berita
+                        <span aria-hidden="true">→</span>
                     </a>
                 </div>
-                <div class="grid gap-6 md:grid-cols-3">
+
+                <div class="mt-8 grid gap-6 md:grid-cols-3">
                     @foreach ($posts as $post)
                         <x-public.content-card
                             :title="$post->title"
@@ -128,19 +246,26 @@
         </section>
     @endif
 
-    {{-- SPMB strip (PRD §6.10) --}}
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="spmb-beranda">
-        <div class="flex flex-col items-start justify-between gap-4 rounded-2xl bg-brand-700 p-8 text-white sm:flex-row sm:items-center">
-            <div>
-                <h2 id="spmb-beranda" class="text-2xl font-bold">Penerimaan Siswa Baru (SPMB)</h2>
-                <p class="mt-1 max-w-xl text-brand-100">
-                    Informasi lengkap penerimaan siswa baru SMP Negeri 1 Pedan.
-                </p>
+    {{-- SPMB strip (PRD §6.10): the standing admission call-to-action on
+         a deep brand panel with the ruled texture used elsewhere. --}}
+    <section class="bg-white" data-reveal aria-labelledby="spmb-beranda">
+        <div class="container-site py-14 sm:py-16">
+            <div class="ruled-panel rounded-2xl bg-brand-800 px-8 py-10 text-white sm:px-12 sm:py-12">
+                <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                    <div class="max-w-xl">
+                        <p class="text-xs font-semibold uppercase tracking-[0.08em] text-accent-300">Penerimaan Siswa Baru</p>
+                        <h2 id="spmb-beranda" class="mt-3 font-display text-2xl font-medium leading-snug text-white sm:text-3xl">
+                            Bergabung dengan {{ $school?->official_name ?? 'SMP Negeri 1 Pedan' }}
+                        </h2>
+                        <p class="mt-3 leading-relaxed text-sand-200">
+                            Informasi lengkap penerimaan siswa baru — jadwal, persyaratan, dan cara mendaftar.
+                        </p>
+                    </div>
+                    <a href="{{ route('spmb.show') }}" class="btn btn-accent btn-lg shrink-0">
+                        Lihat Informasi SPMB
+                    </a>
+                </div>
             </div>
-            <a href="{{ route('spmb.show') }}"
-                class="shrink-0 rounded-full bg-accent-400 px-6 py-3 font-semibold text-brand-900 hover:bg-accent-300">
-                Lihat Informasi SPMB
-            </a>
         </div>
     </section>
 @endsection

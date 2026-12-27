@@ -10,7 +10,7 @@
         <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-wrap items-center gap-2">
             <label for="status" class="sr-only">Filter status</label>
             <select id="status" name="status"
-                class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                class="select"
                 onchange="this.form.submit()">
                 <option value="">Semua status</option>
                 <option value="active" @selected(request('status') === 'active')>Aktif</option>
@@ -19,20 +19,20 @@
 
             <label for="q" class="sr-only">Cari pengguna</label>
             <input type="search" id="q" name="q" value="{{ request('q') }}" placeholder="Cari nama atau email…"
-                class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                class="select">
 
-            <button type="submit" class="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700">
+            <button type="submit" class="btn btn-primary btn-sm">
                 Filter
             </button>
         </form>
 
         <a href="{{ route('admin.users.create') }}"
-            class="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+            class="btn btn-primary">
             + Akun Baru
         </a>
     </div>
 
-    <div class="overflow-x-auto rounded-xl border border-sand-200 bg-white">
+    <div class="card overflow-x-auto">
         <table class="w-full text-left text-sm">
             <thead class="border-b border-sand-200 bg-sand-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
@@ -64,16 +64,16 @@
                         </td>
                         <td class="px-4 py-3">
                             @if ($user->mfa_enabled)
-                                <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">Aktif</span>
+                                <span class="badge badge-success">Aktif</span>
                             @else
-                                <span class="rounded-full bg-sand-100 px-2 py-0.5 text-xs text-slate-500">Nonaktif</span>
+                                <span class="badge badge-neutral">Nonaktif</span>
                             @endif
                         </td>
                         <td class="px-4 py-3">
                             @if ($user->status === 'active')
-                                <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">Aktif</span>
+                                <span class="badge badge-success">Aktif</span>
                             @else
-                                <span class="rounded-full bg-rose-100 px-2 py-0.5 text-xs text-rose-700">Nonaktif</span>
+                                <span class="badge badge-danger">Nonaktif</span>
                             @endif
                         </td>
                         <td class="px-4 py-3 text-slate-600">

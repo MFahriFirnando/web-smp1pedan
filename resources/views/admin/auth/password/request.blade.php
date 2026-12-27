@@ -17,7 +17,7 @@
             <label for="email" class="mb-1 block text-sm font-medium text-slate-700">Email</label>
             <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
                 autocomplete="email" maxlength="255"
-                class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                class="input"
                 @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
             @error('email')
                 <p id="email-error" class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -25,7 +25,7 @@
         </div>
 
         <button type="submit"
-            class="w-full rounded-md bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+            class="btn btn-primary w-full">
             Kirim Tautan Reset
         </button>
 

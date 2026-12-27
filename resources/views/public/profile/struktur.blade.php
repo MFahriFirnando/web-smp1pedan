@@ -13,7 +13,7 @@
         ]"
     />
 
-    <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div class="container-site max-w-4xl py-12 sm:py-16">
         <div class="rounded-xl border border-dashed border-sand-300 bg-white p-8 text-center">
             <p class="text-slate-500">
                 Bagan struktur organisasi belum tersedia.

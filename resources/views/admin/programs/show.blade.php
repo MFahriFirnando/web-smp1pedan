@@ -6,7 +6,7 @@
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm text-slate-500">
             Status: <x-admin.status-badge :status="$program->status" />
-            <span class="ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700">
+            <span class="ml-2 badge badge-brand">
                 Fase: {{ $program->phase->label() }}
             </span>
         </p>
@@ -15,13 +15,13 @@
     </div>
 
     <div class="grid gap-6 lg:grid-cols-3">
-        <div class="rounded-xl border border-sand-200 bg-white p-6 lg:col-span-2">
+        <div class="card p-6 lg:col-span-2">
             @if ($program->cover)
                 <img src="{{ $program->cover->url() }}" alt="{{ $program->cover->alt_text ?: $program->title }}"
                     class="mb-4 w-full rounded-lg object-cover" loading="lazy">
             @endif
 
-            <h2 class="text-xl font-bold text-brand-900">{{ $program->title }}</h2>
+            <h2 class="text-xl font-display font-medium text-brand-900">{{ $program->title }}</h2>
 
             @if ($program->summary)
                 <p class="mt-2 text-slate-600">{{ $program->summary }}</p>
@@ -46,7 +46,7 @@
             @endif
         </div>
 
-        <aside class="rounded-xl border border-sand-200 bg-white p-5 text-sm">
+        <aside class="card p-5 text-sm">
             <h3 class="font-semibold text-brand-900">Meta</h3>
             <dl class="mt-3 space-y-2">
                 <div class="flex justify-between gap-3">

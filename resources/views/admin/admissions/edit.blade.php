@@ -19,7 +19,7 @@
         @csrf
         @method('PUT')
 
-        <div class="rounded-xl border border-sand-200 bg-white p-6">
+        <div class="card p-6">
             <div class="grid gap-5">
                 <x-admin.field-text name="title" label="Judul halaman SPMB" required
                     :value="$page->title" hint="Contoh: SPMB — Penerimaan Siswa Baru." />
@@ -33,7 +33,7 @@
         </div>
 
         {{-- Typed sections (PRD §10.2) --}}
-        <div class="rounded-xl border border-sand-200 bg-white p-6">
+        <div class="card p-6">
             <h2 class="mb-1 font-semibold text-brand-900">Bagian Halaman</h2>
             <p class="mb-4 text-xs text-slate-400">
                 Setiap bagian punya tipe terstruktur: hero, pengantar, keunggulan, ajakan SPMB, linimasa,
@@ -64,18 +64,18 @@
             </div>
 
             <button type="button" id="add-spmb-section"
-                class="mt-3 rounded-md border border-brand-600 px-4 py-2 text-sm font-medium text-brand-700 hover:bg-brand-50">
+                class="btn btn-secondary mt-3">
                 + Tambah bagian
             </button>
         </div>
 
         <div class="flex items-center gap-3">
             <button type="submit"
-                class="rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                class="btn btn-primary">
                 Simpan Konten SPMB
             </button>
             <a href="{{ route('admin.dashboard') }}"
-                class="rounded-md border border-sand-300 px-5 py-2.5 text-sm font-medium text-slate-600 hover:bg-sand-100">
+                class="btn btn-secondary">
                 Kembali ke Dasbor
             </a>
         </div>

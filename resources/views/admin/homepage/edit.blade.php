@@ -16,7 +16,7 @@
             <form method="POST" action="{{ route('admin.homepage.publish') }}">
                 @csrf
                 <button type="submit"
-                    class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+                    class="btn bg-emerald-600 text-white hover:bg-emerald-700">
                     Terbitkan Beranda
                 </button>
             </form>
@@ -28,7 +28,7 @@
         @csrf
         @method('PUT')
 
-        <div class="rounded-xl border border-sand-200 bg-white p-6">
+        <div class="card p-6">
             <div class="grid gap-5">
                 <x-admin.field-text name="title" label="Judul beranda" required :value="$page->title" />
 
@@ -48,11 +48,11 @@
 
         <div class="flex items-center gap-3">
             <button type="submit"
-                class="rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                class="btn btn-primary">
                 Simpan Pengaturan Beranda
             </button>
             <a href="{{ url('/') }}" target="_blank" rel="noopener"
-                class="rounded-md border border-sand-300 px-5 py-2.5 text-sm font-medium text-slate-600 hover:bg-sand-100">
+                class="btn btn-secondary">
                 Lihat Beranda ↗
             </a>
         </div>
@@ -60,12 +60,12 @@
 
     {{-- Section content toggles (PRD §8.4): one independent form per section --}}
     <section class="mt-8" aria-labelledby="bagian-beranda">
-        <h2 id="bagian-beranda" class="mb-3 text-lg font-bold text-brand-900">Bagian Beranda</h2>
+        <h2 id="bagian-beranda" class="mb-3 text-lg font-display font-medium text-brand-900">Bagian Beranda</h2>
 
         @if ($page->sections->isNotEmpty())
             <div class="space-y-3">
                 @foreach ($page->sections as $section)
-                    <div class="rounded-xl border border-sand-200 bg-white p-4">
+                    <div class="card p-4">
                         <form method="POST" action="{{ route('admin.homepage.sections.update', $section) }}"
                             class="flex flex-wrap items-center gap-3">
                             @csrf
@@ -76,7 +76,7 @@
                                 <input type="text" id="heading-{{ $section->id }}" name="heading"
                                     value="{{ $section->content_json['heading'] ?? '' }}" maxlength="150"
                                     placeholder="Judul bagian"
-                                    class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                                    class="input">
                             </div>
 
                             <div class="min-w-40 flex-[2]">
@@ -84,7 +84,7 @@
                                 <input type="text" id="text-{{ $section->id }}" name="text"
                                     value="{{ $section->content_json['text'] ?? '' }}" maxlength="2000"
                                     placeholder="Isi bagian (maks. 2000 karakter)"
-                                    class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                                    class="input">
                             </div>
 
                             <div class="flex items-center gap-1.5">
@@ -96,7 +96,7 @@
                             </div>
 
                             <button type="submit"
-                                class="rounded-md border border-sand-300 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-sand-100">
+                                class="btn btn-secondary btn-sm">
                                 Simpan bagian
                             </button>
                         </form>
@@ -118,7 +118,7 @@
     {{-- Section ordering (PRD §8.4): pick a position per section, then save --}}
     @if ($page->sections->isNotEmpty())
         <form method="POST" action="{{ route('admin.homepage.sections.reorder') }}"
-            class="mt-8 rounded-xl border border-sand-200 bg-white p-5" aria-labelledby="urutan-bagian">
+            class="mt-8 card p-5" aria-labelledby="urutan-bagian">
             <h2 id="urutan-bagian" class="mb-3 font-semibold text-brand-900">Urutan Bagian</h2>
 
             <div class="grid gap-3 sm:grid-cols-2">
@@ -129,7 +129,7 @@
                         </label>
                         <label for="order-{{ $section->id }}" class="sr-only">Posisi bagian</label>
                         <select id="order-{{ $section->id }}" name="order[{{ $section->id }}]"
-                            class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                            class="select">
                             @foreach ($page->sections as $pos => $option)
                                 <option value="{{ $pos }}" @selected($index === $pos)>Posisi {{ $pos + 1 }}</option>
                             @endforeach
@@ -139,7 +139,7 @@
             </div>
 
             <button type="submit"
-                class="mt-4 rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                class="btn btn-primary mt-4">
                 Simpan Urutan
             </button>
         </form>

@@ -1,13 +1,26 @@
-{{-- Contact section (PRD §6.11): contact details block --}}
-<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <div class="rounded-xl border border-sand-200 bg-white p-6">
-        <h3 class="text-xl font-bold text-brand-900">{{ $section->content_json['heading'] ?? 'Kontak Kami' }}</h3>
-        @if (!empty($section->content_json['text']))
-            <p class="mt-2 whitespace-pre-line text-slate-600">{{ $section->content_json['text'] }}</p>
-        @endif
-        <a href="{{ route('contact.show') }}"
-            class="mt-4 inline-block rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
-            Kirim Pesan
-        </a>
+{{--
+Contact section (PRD §8.2): a focused contact call-to-action — heading,
+supporting text, and one clear action to the contact form.
+--}}
+@php
+    $heading = $section->content_json['heading'] ?? 'Kontak Kami';
+    $text = $section->content_json['text'] ?? null;
+@endphp
+
+<section class="border-b border-sand-200 bg-white" aria-labelledby="kontak-heading-{{ $section->id }}">
+    <div class="container-site grid items-center gap-6 py-12 sm:py-14 md:grid-cols-12">
+        <div class="md:col-span-8">
+            <p class="eyebrow">Hubungi Sekolah</p>
+            <h3 id="kontak-heading-{{ $section->id }}" class="text-section mt-4">{{ $heading }}</h3>
+            @if (!empty($text))
+                <p class="mt-3 max-w-2xl whitespace-pre-line leading-relaxed text-slate-600">{{ $text }}</p>
+            @endif
+        </div>
+
+        <div class="md:col-span-4 md:text-end">
+            <a href="{{ route('contact.show') }}" class="btn btn-primary">
+                Kirim Pesan
+            </a>
+        </div>
     </div>
 </section>

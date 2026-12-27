@@ -15,17 +15,17 @@
         @csrf
         @method('PUT')
 
-        <div class="rounded-xl border border-sand-200 bg-white p-6">
+        <div class="card p-6">
             @include('admin.announcements.partials.form', ['announcement' => $announcement])
         </div>
 
         <div class="flex items-center gap-3">
             <button type="submit"
-                class="rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                class="btn btn-primary">
                 Simpan Perubahan
             </button>
             <a href="{{ route('admin.content.announcements.index') }}"
-                class="rounded-md border border-sand-300 px-5 py-2.5 text-sm font-medium text-slate-600 hover:bg-sand-100">
+                class="btn btn-secondary">
                 Kembali
             </a>
         </div>

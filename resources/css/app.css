@@ -5,15 +5,19 @@
 
 /*
 |--------------------------------------------------------------------------
-| Design tokens (PRD §11.1)
+| Design tokens (Frontend UI/UX PRD §7)
 |--------------------------------------------------------------------------
-| Navy/blue brand palette, warm gold accent, warm-neutral sand surfaces.
-| Plus Jakarta Sans keeps the Indonesian-language UI friendly and
-| legible at small sizes.
+| Contemporary Institutional Editorial: navy/blue brand, warm gold accent,
+| warm-neutral sand surfaces. Plus Jakarta Sans carries the interface;
+| Newsreader (loaded via the existing Bunny Fonts pipeline) carries
+| display headings for an editorial voice.
 */
 @theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+        Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --font-display: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
 
     /* Navy / blue brand */
     --color-brand-50: #eef4fb;
@@ -27,26 +31,402 @@
     --color-brand-800: #162d45;
     --color-brand-900: #0f1f30;
 
-    /* Warm gold accent */
+    /* Warm gold accent — used sparingly */
     --color-accent-300: #f7cd60;
     --color-accent-400: #f0b429;
     --color-accent-500: #e09a12;
     --color-accent-600: #c07f0a;
+    --color-accent-700: #97650b;
 
     /* Warm neutral surfaces */
     --color-sand-50: #faf7f2;
     --color-sand-100: #f3ede3;
     --color-sand-200: #e5dccb;
     --color-sand-300: #d3c6ad;
+    --color-sand-400: #bfae8f;
 }
 
-/* Base typography for the Indonesian public site (PRD §11.2). */
+/*
+|--------------------------------------------------------------------------
+| Base layer — typography, surfaces, motion preferences
+|--------------------------------------------------------------------------
+*/
 @layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
     body {
-        @apply bg-sand-50 text-slate-800 antialiased;
+        @apply bg-sand-50 font-sans text-slate-800 antialiased;
+        line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+        @apply text-brand-900;
+        line-height: 1.15;
+        text-wrap: balance;
+    }
+
+    ::selection {
+        @apply bg-accent-300/60 text-brand-900;
     }
 
     :focus-visible {
         @apply outline-2 outline-offset-2 outline-brand-500;
+        border-radius: 2px;
+    }
+
+    /* Motion respects the user's preference (PRD §9.2). */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Shared editorial primitives (PRD §7, §9)
+|--------------------------------------------------------------------------
+| Defined with @utility so they can compose with @apply and are emitted
+| only when used in markup.
+*/
+
+/* Page container: centered ~1216px with fluid gutters (PRD §7.3). */
+@utility container-site {
+    @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6 lg:px-8;
+}
+
+/* Editorial display scale with fluid sizing (PRD §7.2). */
+@utility text-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    @apply text-brand-900;
+}
+
+@utility text-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    @apply text-brand-900;
+}
+
+@utility text-section {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.35rem + 0.7vw, 2rem);
+    line-height: 1.2;
+    @apply text-brand-900;
+}
+
+/* Signature detail: compact eyebrow with a thin gold rule. */
+@utility eyebrow {
+    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.08em] text-brand-600;
+
+    &::before {
+        content: '';
+        @apply h-px w-8 shrink-0 bg-accent-400;
+    }
+}
+
+/* Buttons — one control radius, clear states (PRD §9.1). */
+@utility btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors duration-150;
+}
+
+@utility btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800;
+}
+
+@utility btn-accent {
+    @apply btn bg-accent-400 text-brand-900 hover:bg-accent-300 active:bg-accent-500;
+}
+
+@utility btn-secondary {
+    @apply btn border border-sand-300 bg-white text-slate-700 hover:border-sand-400 hover:bg-sand-100 active:bg-sand-200;
+}
+
+@utility btn-ghost {
+    @apply btn text-brand-700 hover:bg-brand-50 active:bg-brand-100;
+}
+
+/* Quiet button for use on dark brand surfaces. */
+@utility btn-quiet {
+    @apply btn border border-white/40 text-white hover:bg-white/10 active:bg-white/20;
+}
+
+@utility btn-sm {
+    @apply min-h-8 rounded-md px-3 text-xs;
+}
+
+@utility btn-lg {
+    @apply min-h-12 px-6 text-base;
+}
+
+/* Form controls — consistent shape, focus, and error states. */
+@utility input {
+    @apply w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-sm text-slate-800 transition-colors duration-150 placeholder:text-slate-400;
+
+    &:focus {
+        @apply border-brand-500 outline-none ring-2 ring-brand-500/20;
+    }
+
+    &[aria-invalid='true'] {
+        @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/20;
+    }
+}
+
+@utility select {
+    @apply input cursor-pointer pe-8;
+
+    &:focus {
+        @apply border-brand-500 outline-none ring-2 ring-brand-500/20;
+    }
+
+    &[aria-invalid='true'] {
+        @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/20;
+    }
+}
+
+@utility textarea {
+    @apply input;
+
+    &:focus {
+        @apply border-brand-500 outline-none ring-2 ring-brand-500/20;
+    }
+
+    &[aria-invalid='true'] {
+        @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/20;
+    }
+}
+
+/* Cards — flat surfaces with hairline borders; shadows stay rare. */
+@utility card {
+    @apply rounded-xl border border-sand-200 bg-white;
+}
+
+@utility card-hover {
+    @apply transition-colors duration-150 hover:border-brand-300;
+}
+
+/* Badges — quiet rounded rectangles, never color-only meaning. */
+@utility badge {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium;
+}
+
+@utility badge-brand {
+    @apply badge bg-brand-50 text-brand-700;
+}
+
+@utility badge-accent {
+    @apply badge bg-accent-400/15 text-accent-700;
+}
+
+@utility badge-success {
+    @apply badge bg-emerald-50 text-emerald-700;
+}
+
+@utility badge-warning {
+    @apply badge bg-amber-50 text-amber-700;
+}
+
+@utility badge-danger {
+    @apply badge bg-rose-50 text-rose-700;
+}
+
+@utility badge-neutral {
+    @apply badge bg-sand-100 text-slate-600;
+}
+
+/* Dense admin tables with a consistent header and row rhythm. */
+@utility data-table {
+    @apply w-full text-left text-sm;
+
+    & thead th {
+        @apply border-b border-sand-200 bg-sand-50 px-4 py-2.5 text-xs font-semibold text-slate-500;
+    }
+
+    & tbody tr {
+        @apply transition-colors duration-150 hover:bg-sand-50;
+    }
+
+    & tbody td {
+        @apply border-b border-sand-100 px-4 py-3 align-top text-slate-600;
+    }
+}
+
+/* Rich text (CMS body content) — reading rhythm without a plugin. */
+@utility prose {
+    @apply max-w-[70ch] text-[1.0625rem] leading-[1.7] text-slate-700;
+
+    & > * + * {
+        @apply mt-4;
+    }
+
+    & h1,
+    & h2,
+    & h3,
+    & h4 {
+        @apply mt-8 mb-3 text-brand-900;
+        font-family: var(--font-display);
+    }
+
+    & h1 { font-size: 1.75rem; line-height: 1.2; }
+    & h2 { font-size: 1.5rem; line-height: 1.25; }
+    & h3 { font-size: 1.25rem; line-height: 1.3; }
+    & h4 { font-size: 1.125rem; line-height: 1.35; }
+
+    & p {
+        @apply leading-[1.7];
+    }
+
+    & a {
+        @apply font-medium text-brand-600 underline decoration-accent-400/60 underline-offset-2 transition-colors hover:text-brand-800 hover:decoration-accent-400;
+    }
+
+    & ul,
+    & ol {
+        @apply ps-5 text-slate-700;
+    }
+
+    & ul {
+        @apply list-disc;
+    }
+
+    & ol {
+        @apply list-decimal;
+    }
+
+    & li {
+        @apply mt-1.5 leading-[1.7];
+    }
+
+    & li::marker {
+        @apply text-accent-500;
+    }
+
+    & blockquote {
+        @apply border-s-2 border-accent-400 ps-4 text-slate-600;
+    }
+
+    & img {
+        @apply rounded-lg;
+    }
+
+    & figcaption {
+        @apply mt-2 text-sm text-slate-500;
+    }
+
+    & hr {
+        @apply border-sand-200;
+    }
+
+    & table {
+        @apply w-full text-left text-sm;
+    }
+
+    & th {
+        @apply border-b border-sand-200 px-3 py-2 font-semibold text-brand-900;
+    }
+
+    & td {
+        @apply border-b border-sand-100 px-3 py-2;
+    }
+
+    & strong {
+        @apply font-semibold text-brand-900;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Supporting styles — behavior hooks, textures, and overrides
+|--------------------------------------------------------------------------
+*/
+@layer components {
+    /* Restrained graphic structures for editorial panels. */
+    .ruled-panel {
+        background-image: repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 23px,
+            rgb(255 255 255 / 0.07) 23px,
+            rgb(255 255 255 / 0.07) 24px
+        );
+    }
+
+    .drop-cap > p:first-of-type::first-letter {
+        font-family: var(--font-display);
+        @apply float-start me-2 mt-1 text-5xl leading-[0.8] font-medium text-brand-800;
+    }
+
+    /* FAQ disclosure marker rotates when the row is open. */
+    .faq-marker {
+        transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    details[open] .faq-marker {
+        transform: rotate(45deg);
+    }
+
+    /* Dropdown chevron rotates with the button's expanded state. */
+    .dropdown-chevron {
+        transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [aria-expanded='true'] > .dropdown-chevron {
+        transform: rotate(180deg);
+    }
+
+    /* One-time scroll reveal: content stays visible without JavaScript. */
+    .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js [data-reveal].is-revealed {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .js [data-reveal] {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+
+    /* Skip link for keyboard users (PRD §11). */
+    .skip-link {
+        @apply sr-only;
+    }
+
+    .skip-link:focus {
+        @apply not-sr-only fixed start-4 top-4 z-[60] rounded-lg bg-brand-800 px-4 py-2 text-sm font-medium text-white;
+    }
+
+    /* Align Laravel's default Tailwind paginator with the warm palette. */
+    nav[role='navigation'] a,
+    nav[role='navigation'] span {
+        @apply border-sand-300 text-slate-600;
+    }
+
+    nav[role='navigation'] [aria-current='page'] > span {
+        @apply border-brand-600 bg-brand-600 text-white;
     }
 }

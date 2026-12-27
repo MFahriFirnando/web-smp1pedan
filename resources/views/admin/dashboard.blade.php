@@ -11,9 +11,9 @@
         <h2 id="ringkasan-konten" class="sr-only">Ringkasan konten</h2>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             @foreach ($counts as $label => $data)
-                <div class="rounded-xl border border-sand-200 bg-white p-4">
+                <div class="card p-4">
                     <h3 class="text-sm font-semibold text-slate-500">{{ $label }}</h3>
-                    <p class="mt-1 text-2xl font-bold text-brand-900">{{ $data['total'] }}</p>
+                    <p class="mt-1 text-2xl font-display font-medium text-brand-900">{{ $data['total'] }}</p>
                     <dl class="mt-2 space-y-0.5 text-xs text-slate-500">
                         <div class="flex justify-between"><dt>Terbit</dt><dd class="font-medium text-emerald-600">{{ $data['published'] }}</dd></div>
                         <div class="flex justify-between"><dt>Draf</dt><dd>{{ $data['drafts'] }}</dd></div>
@@ -27,23 +27,23 @@
 
     {{-- Quick stats --}}
     <section class="mt-6 grid gap-4 sm:grid-cols-3" aria-label="Statistik singkat">
-        <div class="rounded-xl border border-sand-200 bg-white p-4">
+        <div class="card p-4">
             <p class="text-sm text-slate-500">Media terunggah</p>
-            <p class="mt-1 text-2xl font-bold text-brand-900">{{ $mediaCount }}</p>
+            <p class="mt-1 text-2xl font-display font-medium text-brand-900">{{ $mediaCount }}</p>
         </div>
-        <div class="rounded-xl border border-sand-200 bg-white p-4">
+        <div class="card p-4">
             <p class="text-sm text-slate-500">Pesan kontak belum dibaca</p>
-            <p class="mt-1 text-2xl font-bold {{ $newMessages > 0 ? 'text-amber-600' : 'text-brand-900' }}">{{ $newMessages }}</p>
+            <p class="mt-1 text-2xl font-display font-medium {{ $newMessages > 0 ? 'text-amber-600' : 'text-brand-900' }}">{{ $newMessages }}</p>
         </div>
-        <div class="rounded-xl border border-sand-200 bg-white p-4">
+        <div class="card p-4">
             <p class="text-sm text-slate-500">Konten terjadwal</p>
-            <p class="mt-1 text-2xl font-bold text-brand-900">{{ $upcomingScheduled->count() }}</p>
+            <p class="mt-1 text-2xl font-display font-medium text-brand-900">{{ $upcomingScheduled->count() }}</p>
         </div>
     </section>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-2">
         {{-- Recent content --}}
-        <section class="rounded-xl border border-sand-200 bg-white p-5" aria-labelledby="konten-terbaru">
+        <section class="card p-5" aria-labelledby="konten-terbaru">
             <h2 id="konten-terbaru" class="font-semibold text-brand-900">Kegiatan Terbaru Diubah</h2>
             <ul class="mt-3 divide-y divide-sand-100 text-sm">
                 @forelse ($recentContent as $activity)
@@ -67,7 +67,7 @@
         </section>
 
         {{-- Upcoming scheduled publications --}}
-        <section class="rounded-xl border border-sand-200 bg-white p-5" aria-labelledby="jadwal-mendatang">
+        <section class="card p-5" aria-labelledby="jadwal-mendatang">
             <h2 id="jadwal-mendatang" class="font-semibold text-brand-900">Jadwal Publikasi Mendatang</h2>
             <ul class="mt-3 divide-y divide-sand-100 text-sm">
                 @forelse ($upcomingScheduled as $item)

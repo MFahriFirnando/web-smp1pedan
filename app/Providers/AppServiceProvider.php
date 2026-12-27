@@ -17,6 +17,7 @@ use App\Policies\MediaPolicy;
 use App\Policies\MenuItemPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
@@ -43,6 +44,57 @@ class AppServiceProvider extends ServiceProvider
         $this->configureAuditListeners();
         $this->configureUrls();
         $this->sharePublicViewData();
+        $this->configureFontDirective();
+    }
+
+    /**
+     * Register the @fonts Blade directive so the stylesheet emitted by
+     * laravel-vite-plugin's bunny() font loader is actually linked in the
+     * document head. The plugin writes fonts-manifest.json (production
+     * build) or fonts-manifest.dev.json (Vite HMR); this directive renders
+     * the font CSS plus woff2 preload hints from whichever manifest exists.
+     */
+    private function configureFontDirective(): void
+    {
+        Blade::directive('fonts', function () {
+            return <<<'PHP'
+                <?php
+                $manifestPath = collect([
+                    public_path('build/fonts-manifest.json'),
+                    public_path('fonts-manifest.dev.json'),
+                ])->first(fn ($path) => file_exists($path));
+
+                if (! $manifestPath) {
+                    return;
+                }
+
+                $manifest = json_decode(file_get_contents($manifestPath), true);
+                $style = $manifest['style'] ?? null;
+
+                if (! $style) {
+                    return;
+                }
+
+                $isBuild = isset($style['file']);
+
+                if ($isBuild) {
+                    echo '<link rel="stylesheet" href="' . asset('build/' . $style['file']) . '">';
+                } elseif (isset($style['inline'])) {
+                    echo '<style>' . $style['inline'] . '</style>';
+                }
+
+                foreach ($manifest['preloads'] ?? [] as $preload) {
+                    $href = $isBuild ? asset('build/' . $preload['file']) : $preload['file'];
+
+                    echo '<link rel="preload" as="' . ($preload['as'] ?? 'font') . '"'
+                        . (isset($preload['type']) ? ' type="' . $preload['type'] . '"' : '')
+                        . ' href="' . $href . '"'
+                        . (isset($preload['crossorigin']) ? ' crossorigin="' . $preload['crossorigin'] . '"' : '')
+                        . '>';
+                }
+                ?>
+                PHP;
+        });
     }
 
     /**

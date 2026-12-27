@@ -31,7 +31,7 @@ Props:
         value="{{ old($name, $value) }}"
         @required($required)
         aria-describedby="{{ $name }}-hint{{ $errors->has($name) ? ' '.$name.'-error' : '' }}"
-        {{ $attributes->merge(['class' => 'w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500']) }}>
+        {{ $attributes->merge(['class' => 'input']) }}>
 
     @if ($hint)
         <p id="{{ $name }}-hint" class="mt-1 text-xs text-slate-400">{{ $hint }}</p>

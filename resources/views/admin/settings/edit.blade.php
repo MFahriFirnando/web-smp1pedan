@@ -11,7 +11,7 @@
         @method('PUT')
 
         @foreach ($groups as $group => $fields)
-            <div class="rounded-xl border border-sand-200 bg-white p-6">
+            <div class="card p-6">
                 <h2 class="mb-4 font-semibold capitalize text-brand-900">
                     @switch($group)
                         @case('general') Umum @break
@@ -32,7 +32,7 @@
                             <input type="text" id="settings-{{ $key }}"
                                 name="settings[{{ $key }}]"
                                 value="{{ old('settings.'.$key, $settings->get($key)?->value) }}"
-                                class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                                class="input"
                                 @if ($settings->get($key) === null && old('settings.'.$key) === null)
                                     placeholder="Belum diisi — data placeholder"
                                 @endif>
@@ -50,11 +50,11 @@
 
         <div class="flex items-center gap-3">
             <button type="submit"
-                class="rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                class="btn btn-primary">
                 Simpan Pengaturan
             </button>
             <a href="{{ route('admin.dashboard') }}"
-                class="rounded-md border border-sand-300 px-5 py-2.5 text-sm font-medium text-slate-600 hover:bg-sand-100">
+                class="btn btn-secondary">
                 Kembali ke Dasbor
             </a>
         </div>

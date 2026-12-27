@@ -15,7 +15,7 @@ Props:
     <div class="min-w-40">
         <label for="{{ $rowId }}-type" class="sr-only">Tipe bagian</label>
         <select id="{{ $rowId }}-type" name="sections[{{ $index }}][section_type]"
-            class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+            class="input"
             required>
             <option value="">— Pilih tipe —</option>
             @foreach ($sectionTypes as $value => $label)
@@ -29,7 +29,7 @@ Props:
         <input type="text" id="{{ $rowId }}-heading" name="sections[{{ $index }}][heading]"
             value="{{ old('sections.'.$index.'.heading', $heading) }}" maxlength="150"
             placeholder="Judul bagian"
-            class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+            class="input">
     </div>
 
     <div class="min-w-40 flex-[2]">
@@ -37,7 +37,7 @@ Props:
         <input type="text" id="{{ $rowId }}-text" name="sections[{{ $index }}][text]"
             value="{{ old('sections.'.$index.'.text', $text) }}" maxlength="2000"
             placeholder="Isi bagian (maks. 2000 karakter)"
-            class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+            class="input">
     </div>
 
     <div class="flex items-center gap-2 pt-2">

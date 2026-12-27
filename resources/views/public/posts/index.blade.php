@@ -12,13 +12,13 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         {{-- Category filter --}}
         @if ($categories->isNotEmpty())
             <form method="GET" action="{{ route('posts.index') }}" class="mb-8 flex flex-wrap items-center gap-3">
                 <label for="category" class="text-sm font-medium text-slate-700">Kategori:</label>
                 <select id="category" name="category"
-                    class="rounded-md border-sand-300 bg-white text-sm focus:border-brand-500 focus:ring-brand-500"
+                    class="select"
                     onchange="this.form.submit()">
                     <option value="">Semua kategori</option>
                     @foreach ($categories as $category)
@@ -27,7 +27,7 @@
                         </option>
                     @endforeach
                 </select>
-                <noscript><button type="submit" class="rounded-md bg-brand-600 px-4 py-2 text-sm text-white">Terapkan</button></noscript>
+                <noscript><button type="submit" class="btn btn-primary btn-sm">Terapkan</button></noscript>
             </form>
         @endif
 

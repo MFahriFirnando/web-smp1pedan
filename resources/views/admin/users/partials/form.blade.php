@@ -18,7 +18,7 @@
     <div>
         <label for="status" class="mb-1 block text-sm font-medium text-slate-700">Status akun</label>
         <select id="status" name="status"
-            class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+            class="input">
             <option value="active" @selected(old('status', $user?->status ?? 'active') === 'active')>Aktif</option>
             <option value="disabled" @selected(old('status', $user?->status ?? 'active') === 'disabled')>Nonaktif</option>
         </select>

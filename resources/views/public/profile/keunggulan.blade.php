@@ -12,7 +12,7 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         {{-- Advantage records are page sections (PRD §10.1 decision). --}}
         @if ($sections->isNotEmpty())
             <div class="space-y-4">

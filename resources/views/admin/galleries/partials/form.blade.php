@@ -47,7 +47,7 @@
                     <div class="min-w-48 flex-1">
                         <label for="items-{{ $index }}-media" class="sr-only">Media baris {{ $index + 1 }}</label>
                         <select id="items-{{ $index }}-media" name="items[{{ $index }}][media_id]"
-                            class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                            class="input"
                             @required($index < count($existingItems) - 1)>
                             <option value="">— Pilih media —</option>
                             @foreach ($media as $option)
@@ -62,10 +62,10 @@
                         <input type="text" id="items-{{ $index }}-caption" name="items[{{ $index }}][caption]"
                             value="{{ old('items.'.$index.'.caption', $item['caption']) }}" maxlength="255"
                             placeholder="Keterangan (opsional)"
-                            class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                            class="input">
                     </div>
                     <button type="button" data-remove-item
-                        class="rounded-md p-2 text-slate-400 hover:bg-sand-200 hover:text-slate-600"
+                        class="rounded-lg p-2 text-slate-400 transition-colors duration-150 hover:bg-sand-200 hover:text-slate-600"
                         aria-label="Hapus baris media">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M18 6 6 18M6 6l12 12" />
@@ -76,7 +76,7 @@
         </div>
 
         <button type="button" id="add-gallery-item"
-            class="mt-3 rounded-md border border-brand-600 px-4 py-2 text-sm font-medium text-brand-700 hover:bg-brand-50">
+            class="btn btn-secondary mt-3">
             + Tambah media ke album
         </button>
 

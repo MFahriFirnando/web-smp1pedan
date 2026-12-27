@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +9,11 @@
     <meta name="description" content="@yield('meta_description', 'Situs resmi SMP Negeri 1 Pedan: profil sekolah, program, prestasi, kegiatan, berita, pengumuman, dan informasi SPMB.')">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @fonts
 </head>
-<body class="flex min-h-screen flex-col">
+<body class="flex min-h-screen flex-col bg-sand-50 text-slate-800">
+    <a href="#konten" class="skip-link">Langsung ke konten utama</a>
+
     @include('public.partials.header')
 
     <main id="konten" class="flex-1">

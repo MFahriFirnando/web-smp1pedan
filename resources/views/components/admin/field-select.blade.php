@@ -44,7 +44,7 @@ Props:
         name="{{ $name }}"
         @required($required)
         aria-describedby="{{ $name }}-hint{{ $errors->has($name) ? ' '.$name.'-error' : '' }}"
-        {{ $attributes->merge(['class' => 'w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500']) }}>
+        {{ $attributes->merge(['class' => 'select']) }}>
         @if ($placeholder)
             <option value="">{{ $placeholder }}</option>
         @endif

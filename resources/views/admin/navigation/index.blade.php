@@ -13,7 +13,7 @@
             @if ($menuItems->isNotEmpty())
                 <ul class="space-y-3">
                     @foreach ($menuItems as $item)
-                        <li class="rounded-xl border border-sand-200 bg-white p-4">
+                        <li class="card p-4">
                             <form method="POST" action="{{ route('admin.navigation.update', $item) }}" class="space-y-3">
                                 @csrf
                                 @method('PUT')
@@ -23,21 +23,21 @@
                                         <label for="label-{{ $item->id }}" class="sr-only">Label menu</label>
                                         <input type="text" id="label-{{ $item->id }}" name="label"
                                             value="{{ $item->label }}" maxlength="60" required
-                                            class="w-full rounded-md border-sand-300 text-sm font-medium focus:border-brand-500 focus:ring-brand-500">
+                                            class="select font-medium">
                                     </div>
 
                                     <div class="min-w-40 flex-[2]">
                                         <label for="url-{{ $item->id }}" class="sr-only">URL menu</label>
                                         <input type="text" id="url-{{ $item->id }}" name="url"
                                             value="{{ $item->url }}" maxlength="255" required
-                                            class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                                            class="input"
                                             placeholder="/profil/sejarah atau https://…">
                                     </div>
 
                                     <div>
                                         <label for="target-{{ $item->id }}" class="sr-only">Target tautan</label>
                                         <select id="target-{{ $item->id }}" name="target"
-                                            class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                                            class="select">
                                             <option value="_self" @selected($item->target === '_self')>Tab yang sama</option>
                                             <option value="_blank" @selected($item->target === '_blank')>Tab baru</option>
                                         </select>
@@ -47,7 +47,7 @@
                                         <label for="position-{{ $item->id }}" class="sr-only">Urutan</label>
                                         <input type="number" id="position-{{ $item->id }}" name="position"
                                             value="{{ $item->position }}" min="0"
-                                            class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                                            class="input">
                                     </div>
 
                                     <div class="flex items-center gap-1.5">
@@ -59,7 +59,7 @@
                                     </div>
 
                                     <button type="submit"
-                                        class="rounded-md bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">
+                                        class="btn btn-primary btn-sm">
                                         Simpan
                                     </button>
                                 </div>
@@ -70,7 +70,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
-                                    class="mt-3 rounded-md px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50">
+                                    class="btn btn-sm mt-3 text-rose-600 hover:bg-rose-50">
                                     Hapus
                                 </button>
                             </form>
@@ -91,20 +91,20 @@
                                                     <label for="child-label-{{ $child->id }}" class="sr-only">Label submenu</label>
                                                     <input type="text" id="child-label-{{ $child->id }}" name="label"
                                                         value="{{ $child->label }}" maxlength="60" required
-                                                        class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                                                        class="input">
                                                 </div>
 
                                                 <div class="min-w-32 flex-[2]">
                                                     <label for="child-url-{{ $child->id }}" class="sr-only">URL submenu</label>
                                                     <input type="text" id="child-url-{{ $child->id }}" name="url"
                                                         value="{{ $child->url }}" maxlength="255" required
-                                                        class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                                                        class="input">
                                                 </div>
 
                                                 <div>
                                                     <label for="child-target-{{ $child->id }}" class="sr-only">Target</label>
                                                     <select id="child-target-{{ $child->id }}" name="target"
-                                                        class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                                                        class="select">
                                                         <option value="_self" @selected($child->target === '_self')>Tab yang sama</option>
                                                         <option value="_blank" @selected($child->target === '_blank')>Tab baru</option>
                                                     </select>
@@ -114,7 +114,7 @@
                                                     <label for="child-position-{{ $child->id }}" class="sr-only">Urutan</label>
                                                     <input type="number" id="child-position-{{ $child->id }}" name="position"
                                                         value="{{ $child->position }}" min="0"
-                                                        class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                                                        class="input">
                                                 </div>
 
                                                 <div class="flex items-center gap-1.5">
@@ -126,7 +126,7 @@
                                                 </div>
 
                                                 <button type="submit"
-                                                    class="rounded-md border border-sand-300 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-sand-100">
+                                                    class="btn btn-secondary btn-sm">
                                                     Simpan
                                                 </button>
                                             </form>
@@ -150,7 +150,7 @@
         </div>
 
         {{-- Add new item --}}
-        <div class="rounded-xl border border-sand-200 bg-white p-5">
+        <div class="card p-5">
             <h2 class="mb-4 font-semibold text-brand-900">Tambah Item Menu</h2>
 
             <form method="POST" action="{{ route('admin.navigation.store') }}" class="space-y-4">
@@ -159,20 +159,20 @@
                 <div>
                     <label for="new-label" class="mb-1 block text-sm font-medium text-slate-700">Label</label>
                     <input type="text" id="new-label" name="label" value="{{ old('label') }}" maxlength="60" required
-                        class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                        class="input">
                 </div>
 
                 <div>
                     <label for="new-url" class="mb-1 block text-sm font-medium text-slate-700">URL</label>
                     <input type="text" id="new-url" name="url" value="{{ old('url') }}" maxlength="255" required
-                        class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                        class="input"
                         placeholder="/profil atau https://…">
                 </div>
 
                 <div>
                     <label for="new-parent" class="mb-1 block text-sm font-medium text-slate-700">Induk (opsional)</label>
                     <select id="new-parent" name="parent_id"
-                        class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                        class="input">
                         <option value="">— Item tingkat atas —</option>
                         @foreach ($menuItems as $option)
                             <option value="{{ $option->id }}" @selected((int) old('parent_id') === $option->id)>
@@ -185,7 +185,7 @@
                 <div>
                     <label for="new-target" class="mb-1 block text-sm font-medium text-slate-700">Target tautan</label>
                     <select id="new-target" name="target"
-                        class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                        class="input">
                         <option value="_self" @selected(old('target') === '_self')>Tab yang sama</option>
                         <option value="_blank" @selected(old('target') === '_blank')>Tab baru</option>
                     </select>
@@ -194,7 +194,7 @@
                 <div>
                     <label for="new-position" class="mb-1 block text-sm font-medium text-slate-700">Urutan</label>
                     <input type="number" id="new-position" name="position" value="{{ old('position', 0) }}" min="0"
-                        class="w-full rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                        class="input">
                 </div>
 
                 <div class="flex items-center gap-2">
@@ -206,7 +206,7 @@
                 </div>
 
                 <button type="submit"
-                    class="w-full rounded-md bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                    class="btn btn-primary w-full">
                     Tambah Item
                 </button>
             </form>

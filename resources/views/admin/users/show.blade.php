@@ -4,17 +4,17 @@
 
 @section('content')
     <div class="grid gap-6 lg:grid-cols-3">
-        <div class="rounded-xl border border-sand-200 bg-white p-6 lg:col-span-2">
+        <div class="card p-6 lg:col-span-2">
             <div class="flex items-start justify-between gap-4">
                 <div>
-                    <h2 class="text-xl font-bold text-brand-900">{{ $user->name }}</h2>
+                    <h2 class="text-xl font-display font-medium text-brand-900">{{ $user->name }}</h2>
                     <p class="mt-1 text-sm text-slate-600">{{ $user->email }}</p>
                 </div>
 
                 @if ($user->status === 'active')
-                    <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700">Aktif</span>
+                    <span class="badge bg-emerald-50 text-emerald-700">Aktif</span>
                 @else
-                    <span class="rounded-full bg-rose-100 px-3 py-1 text-xs font-medium text-rose-700">Nonaktif</span>
+                    <span class="badge bg-rose-50 text-rose-700">Nonaktif</span>
                 @endif
             </div>
 
@@ -43,14 +43,14 @@
 
             <div class="mt-6">
                 <a href="{{ route('admin.users.edit', $user) }}"
-                    class="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+                    class="btn btn-primary">
                     Ubah akun
                 </a>
             </div>
         </div>
 
         {{-- Roles & permissions (PRD §4.2, §4.3) --}}
-        <aside class="rounded-xl border border-sand-200 bg-white p-5">
+        <aside class="card p-5">
             <h3 class="font-semibold text-brand-900">Peran & Izin</h3>
 
             @if ($user->roles->isNotEmpty())
@@ -63,7 +63,7 @@
                         @if ($role->permissions->isNotEmpty())
                             <ul class="mt-1.5 flex flex-wrap gap-1">
                                 @foreach ($role->permissions as $permission)
-                                    <li class="rounded-full bg-sand-100 px-2 py-0.5 text-[11px] text-slate-600">
+                                    <li class="badge badge-neutral text-[11px]">
                                         {{ $permission->key }}
                                     </li>
                                 @endforeach

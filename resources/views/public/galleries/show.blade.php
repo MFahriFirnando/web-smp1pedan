@@ -15,7 +15,7 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         @if ($gallery->event_date)
             <time class="mb-6 block text-sm text-slate-500">Tanggal acara: {{ $gallery->event_date->translatedFormat('d F Y') }}</time>
         @endif

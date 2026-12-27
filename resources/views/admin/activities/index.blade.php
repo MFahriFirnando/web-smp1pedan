@@ -8,7 +8,7 @@
         <form method="GET" action="{{ route('admin.content.activities.index') }}" class="flex flex-wrap items-center gap-2">
             <label for="status" class="sr-only">Filter status</label>
             <select id="status" name="status"
-                class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500"
+                class="select"
                 onchange="this.form.submit()">
                 <option value="">Semua status</option>
                 @foreach ($statuses as $status)
@@ -20,20 +20,20 @@
 
             <label for="q" class="sr-only">Cari kegiatan</label>
             <input type="search" id="q" name="q" value="{{ request('q') }}" placeholder="Cari judul…"
-                class="rounded-md border-sand-300 text-sm focus:border-brand-500 focus:ring-brand-500">
+                class="select">
 
-            <button type="submit" class="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700">
+            <button type="submit" class="btn btn-primary btn-sm">
                 Filter
             </button>
         </form>
 
         <a href="{{ route('admin.content.activities.create') }}"
-            class="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+            class="btn btn-primary">
             + Kegiatan Baru
         </a>
     </div>
 
-    <div class="overflow-x-auto rounded-xl border border-sand-200 bg-white">
+    <div class="card overflow-x-auto">
         <table class="w-full text-left text-sm">
             <thead class="border-b border-sand-200 bg-sand-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>

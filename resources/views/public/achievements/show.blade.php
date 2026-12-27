@@ -12,7 +12,7 @@
         ]"
     />
 
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="container-site py-12 sm:py-16">
         <div class="grid gap-8 lg:grid-cols-3">
             <div class="lg:col-span-2">
                 @if ($achievement->description)
@@ -35,7 +35,7 @@
 
             <aside>
                 <div class="rounded-xl border border-sand-200 bg-white p-5">
-                    <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Detail Prestasi</h2>
+                    <h2 class="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">Detail Prestasi</h2>
                     <dl class="mt-3 space-y-3 text-sm">
                         <div>
                             <dt class="font-medium text-slate-500">Tingkat</dt>
@@ -81,9 +81,9 @@
                             <dt class="font-medium text-slate-500">Status verifikasi</dt>
                             <dd class="mt-0.5">
                                 @if ($achievement->isVerified())
-                                    <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-700">Terverifikasi</span>
+                                    <span class="badge badge-success">Terverifikasi</span>
                                 @else
-                                    <span class="rounded-full bg-amber-100 px-2 py-0.5 text-amber-700">Belum terverifikasi</span>
+                                    <span class="badge badge-warning">Belum terverifikasi</span>
                                 @endif
                             </dd>
                         </div>

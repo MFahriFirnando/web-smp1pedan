@@ -9,16 +9,20 @@
     <meta name="robots" content="noindex, nofollow">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @fonts
 </head>
 <body class="flex min-h-screen items-center justify-center bg-sand-50 p-4">
     <div class="w-full max-w-md">
+        {{-- School identity (PRD §12.1): quiet, institutional sign-in --}}
         <div class="mb-6 text-center">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-lg font-bold text-white" aria-hidden="true">CMS</span>
-            <h1 class="mt-3 text-xl font-bold text-brand-900">SMP Negeri 1 Pedan</h1>
-            <p class="text-sm text-slate-500">Panel Administrator</p>
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-800 font-display text-base font-medium text-white" aria-hidden="true">
+                CMS
+            </span>
+            <h1 class="mt-4 font-display text-2xl font-medium text-brand-900">SMP Negeri 1 Pedan</h1>
+            <p class="mt-1 text-sm text-slate-500">Panel Administrator</p>
         </div>
 
-        <div class="rounded-xl border border-sand-200 bg-white p-6 shadow-sm">
+        <div class="card p-6 sm:p-8">
             @if (session('success'))
                 <p class="mb-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700" role="status">
                     {{ session('success') }}

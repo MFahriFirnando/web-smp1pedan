@@ -7,7 +7,7 @@
         <p class="text-sm text-slate-500">
             Status: <x-admin.status-badge :status="$announcement->status" />
             @if ($announcement->isExpired())
-                <span class="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-700">Kedaluwarsa — akan pindah ke arsip</span>
+                <span class="ml-2 badge badge-warning">Kedaluwarsa — akan pindah ke arsip</span>
             @endif
         </p>
 
@@ -15,17 +15,17 @@
     </div>
 
     <div class="grid gap-6 lg:grid-cols-3">
-        <div class="rounded-xl border border-sand-200 bg-white p-6 lg:col-span-2">
+        <div class="card p-6 lg:col-span-2">
             <div class="mb-3 flex flex-wrap items-center gap-2 text-xs">
-                <span class="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
+                <span class="badge badge-brand">
                     {{ $announcement->priority->label() }}
                 </span>
                 @if ($announcement->audience)
-                    <span class="rounded-full bg-sand-100 px-2 py-0.5 text-slate-600">Untuk: {{ $announcement->audience }}</span>
+                    <span class="badge badge-neutral">Untuk: {{ $announcement->audience }}</span>
                 @endif
             </div>
 
-            <h2 class="text-xl font-bold text-brand-900">{{ $announcement->title }}</h2>
+            <h2 class="text-xl font-display font-medium text-brand-900">{{ $announcement->title }}</h2>
 
             <div class="prose mt-4 max-w-none text-sm text-slate-700">{!! $announcement->body !!}</div>
 
@@ -38,7 +38,7 @@
             @endif
         </div>
 
-        <aside class="rounded-xl border border-sand-200 bg-white p-5 text-sm">
+        <aside class="card p-5 text-sm">
             <h3 class="font-semibold text-brand-900">Meta</h3>
             <dl class="mt-3 space-y-2">
                 <div class="flex justify-between gap-3">
