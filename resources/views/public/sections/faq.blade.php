@@ -19,7 +19,7 @@ heading is the question; the section text is the answer.
                     <span id="faq-heading-{{ $section->id }}">{{ $heading }}</span>
                     <span class="faq-marker shrink-0 text-accent-500" aria-hidden="true">+</span>
                 </summary>
-                <p class="max-w-2xl pb-5 leading-relaxed text-slate-600">{{ $text }}</p>
+                <p class="max-w-2xl pb-5 leading-relaxed text-slate-600">{{ \App\Support\TeksGambar::render($text) }}</p>
             </details>
         @else
             <h3 id="faq-heading-{{ $section->id }}" class="text-section mt-4">{{ $heading }}</h3>

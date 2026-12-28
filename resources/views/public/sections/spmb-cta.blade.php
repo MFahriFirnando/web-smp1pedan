@@ -18,7 +18,7 @@ a deep brand panel — one dominant action, quiet supporting text.
                         {{ $heading }}
                     </h3>
                     @if (!empty($text))
-                        <p class="mt-3 leading-relaxed text-sand-200">{{ $text }}</p>
+                        <p class="mt-3 leading-relaxed text-sand-200">{{ \App\Support\TeksGambar::render($text) }}</p>
                     @endif
                 </div>
 

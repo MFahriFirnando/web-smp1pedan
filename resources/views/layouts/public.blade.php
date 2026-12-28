@@ -19,6 +19,7 @@
 
     <main id="konten" class="flex-1">
         @yield('content')
+        @include('public.partials.page-photos')
     </main>
 
     @include('public.partials.footer')

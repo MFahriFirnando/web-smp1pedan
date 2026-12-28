@@ -14,7 +14,7 @@ points visitors to the album archive.
             <p class="eyebrow">Dokumentasi</p>
             <h3 id="galeri-heading-{{ $section->id }}" class="text-section mt-4">{{ $heading }}</h3>
             @if (!empty($text))
-                <p class="mt-3 leading-relaxed text-slate-600">{{ $text }}</p>
+                <p class="mt-3 leading-relaxed text-slate-600">{{ \App\Support\TeksGambar::render($text) }}</p>
             @endif
         </div>
 

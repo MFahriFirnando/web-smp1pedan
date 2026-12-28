@@ -14,8 +14,9 @@
     [$icon, $tone] = $icons[$key] ?? ['M12 3 3 8l9 5 9-5z', 'bg-brand-700'];
 @endphp
 <div {{ $attributes->class(['relative overflow-hidden', $tone]) }}>
-    @if (is_file(public_path("images/$file")))
-        <img src="{{ asset("images/$file") }}" alt="{{ $alt }}" class="absolute inset-0 size-full object-cover">
+    @php $found = collect(['jpg', 'jpeg', 'png', 'webp'])->map(fn ($e) => "$key.$e")->first(fn ($f) => is_file(public_path("images/$f"))); @endphp
+    @if ($found)
+        <img src="{{ asset("images/$found") }}?v={{ filemtime(public_path("images/$found")) }}" alt="{{ $alt }}" class="absolute inset-0 size-full object-cover">
     @elseif ($key === 'hero')
         <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 size-full" role="img" aria-label="Ilustrasi gedung sekolah">
             <path fill="#a5f0dc" d="M0 0h400v400H0z"/>

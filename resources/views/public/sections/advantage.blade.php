@@ -10,7 +10,7 @@
         <h3 id="keunggulan-heading-{{ $section->id }}" class="text-section">{{ $heading }}</h3>
 
         @if (!empty($text))
-            <p class="max-w-xl text-lg leading-relaxed text-slate-600">{{ $text }}</p>
+            <p class="max-w-xl text-lg leading-relaxed text-slate-600">{{ \App\Support\TeksGambar::render($text) }}</p>
         @endif
     </div>
 </section>

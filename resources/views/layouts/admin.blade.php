@@ -46,6 +46,8 @@
             [
                 'label' => 'Media',
                 'items' => [
+                    ['route' => 'admin.folder.index', 'label' => 'Folder Gambar', 'pattern' => 'admin.folder.*',
+                        'icon' => 'M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5'],
                     ['route' => 'admin.media.index', 'label' => 'Pustaka Media', 'pattern' => 'admin.media.*',
                         'icon' => 'M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z'],
                 ],

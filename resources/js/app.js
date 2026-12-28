@@ -481,3 +481,10 @@ document.getElementById('spmb-rows')?.addEventListener('click', (event) => {
             button.closest('[data-gallery-item]').remove();
         }
     });
+
+document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-copy]');
+    if (!button) return;
+    await navigator.clipboard.writeText(button.dataset.copy);
+    button.textContent = 'Tersalin';
+});

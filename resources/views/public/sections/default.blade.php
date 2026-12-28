@@ -16,7 +16,7 @@ block that keeps unexpected content readable.
 
         @if (!empty($text))
             <div class="prose max-w-none lg:col-span-8">
-                <p class="whitespace-pre-line">{{ $text }}</p>
+                <p class="whitespace-pre-line">{{ \App\Support\TeksGambar::render($text) }}</p>
             </div>
         @endif
     </div>

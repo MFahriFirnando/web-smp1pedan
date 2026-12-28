@@ -9,7 +9,7 @@
             <p class="inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-accent-300">Pedan, Klaten · Jawa Tengah</p>
             <h1 id="hero-beranda" class="text-display mt-6 !text-white">{{ $heading }}</h1>
             @if ($text)
-                <p class="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">{{ $text }}</p>
+                <p class="mt-6 max-w-xl text-lg leading-relaxed text-brand-100">{{ \App\Support\TeksGambar::render($text) }}</p>
             @endif
             <div class="mt-9 flex flex-wrap gap-3">
                 <a href="{{ route('spmb.show') }}" class="btn btn-accent btn-lg">Informasi SPMB</a>

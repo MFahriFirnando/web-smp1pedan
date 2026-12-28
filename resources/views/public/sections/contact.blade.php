@@ -13,7 +13,7 @@ supporting text, and one clear action to the contact form.
             <p class="eyebrow">Hubungi Sekolah</p>
             <h3 id="kontak-heading-{{ $section->id }}" class="text-section mt-4">{{ $heading }}</h3>
             @if (!empty($text))
-                <p class="mt-3 max-w-2xl whitespace-pre-line leading-relaxed text-slate-600">{{ $text }}</p>
+                <p class="mt-3 max-w-2xl whitespace-pre-line leading-relaxed text-slate-600">{{ \App\Support\TeksGambar::render($text) }}</p>
             @endif
         </div>
 

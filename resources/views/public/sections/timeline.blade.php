@@ -17,7 +17,7 @@ timeline row — dot on a hairline rail, heading, and supporting text.
                 {{ $heading }}
             </h3>
             @if (!empty($text))
-                <p class="mt-2 max-w-2xl whitespace-pre-line leading-relaxed text-slate-600">{{ $text }}</p>
+                <p class="mt-2 max-w-2xl whitespace-pre-line leading-relaxed text-slate-600">{{ \App\Support\TeksGambar::render($text) }}</p>
             @endif
         </div>
     </div>

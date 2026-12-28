@@ -18,7 +18,7 @@ drop cap on the first paragraph.
         @if (!empty($text))
             <div class="drop-cap lg:col-span-8">
                 <div class="prose max-w-none">
-                    <p class="whitespace-pre-line">{{ $text }}</p>
+                    <p class="whitespace-pre-line">{{ \App\Support\TeksGambar::render($text) }}</p>
                 </div>
             </div>
         @else

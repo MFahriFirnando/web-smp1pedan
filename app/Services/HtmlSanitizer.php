@@ -60,7 +60,7 @@ class HtmlSanitizer
             }
         }
 
-        return trim($output);
+        return str_replace('src="images/', 'src="/images/', trim($output));
     }
 
     private function sanitizeNode(DOMNode $node): void

@@ -76,6 +76,14 @@ Route::middleware('auth:admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->middleware('permission:dashboard.view')
         ->name('admin.dashboard');
+    // Image folders under public/images.
+    Route::controller(\App\Http\Controllers\Admin\FolderController::class)->prefix('folder-gambar')->name('admin.folder.')->middleware('permission:media.upload')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/folder', 'folder')->name('folder');
+        Route::post('/unggah', 'upload')->name('upload');
+        Route::post('/slot', 'slot')->name('slot');
+        Route::delete('/', 'destroy')->middleware('permission:media.manage')->name('destroy');
+    });
 
     // Content managers (PRD §8.3), grouped under /content.
     Route::prefix('content')->name('admin.content.')->group(function () {
