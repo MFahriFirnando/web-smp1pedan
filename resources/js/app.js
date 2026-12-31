@@ -442,11 +442,12 @@ function initStickyHeader() {
 /**
  * Page-wide scroll scrub, hero-only parallax, and back-to-top control.
  *
- * - The scrub elements (home rail fill/rotor and ribbon) are animated with
- *   CSS `animation-timeline: scroll(root block)`, which spans the document
- *   from the very top to the very bottom. This function supplies a
- *   composable fallback for browsers without scroll-driven animations and
- *   keeps the back-to-top visibility in sync on one passive rAF loop.
+ * - The scrub elements (home ribbon, ornaments, heading rules, and footer
+ *   wordmark) are animated with CSS `animation-timeline: scroll(root block)`,
+ *   which spans the document from the very top to the very bottom. This
+ *   function supplies a composable fallback for browsers without
+ *   scroll-driven animations and keeps the back-to-top visibility in sync on
+ *   one passive rAF loop.
  * - Parallax is strictly scoped to the hero (`[data-hero]`) in the top
  *   section; no other section receives a parallax transform.
  */
@@ -542,6 +543,56 @@ function initScrollEffects() {
 }
 
 /**
+ * Align the repeating ornamental background across every section edge.
+ * Each section keeps its own surface colour, but its pattern is offset by
+ * the section's document position so motifs continue seamlessly from one
+ * section to the next instead of restarting at each boundary.
+ */
+function initSectionBackgrounds() {
+    const main = document.getElementById('konten');
+
+    if (!main) {
+        return;
+    }
+
+    const sections = [...main.querySelectorAll('section:not(.ruled-panel):not(.card)')];
+
+    if (sections.length === 0) {
+        return;
+    }
+
+    let frame = null;
+
+    const sync = () => {
+        frame = null;
+        const mainTop = main.getBoundingClientRect().top + window.scrollY;
+
+        sections.forEach((section) => {
+            const top = Math.round(section.getBoundingClientRect().top + window.scrollY - mainTop);
+            section.style.setProperty('--bg-y', `-${top}px`);
+        });
+    };
+
+    const schedule = () => {
+        if (!frame) {
+            frame = requestAnimationFrame(sync);
+        }
+    };
+
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('load', schedule);
+    document.fonts?.ready.then(schedule);
+
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(schedule);
+        observer.observe(main);
+        sections.forEach((section) => observer.observe(section));
+    }
+
+    sync();
+}
+
+/**
  * Subtle magnetic pull for primary CTAs on fine pointers only. The
  * underlying control keeps its native click, focus, and keyboard behaviour.
  */
@@ -597,6 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initStickyHeader();
     initScrollEffects();
+    initSectionBackgrounds();
     initMagnetic();
 });
 /* The CSP blocks inline scripts and handlers, so admin behaviour lives here. */

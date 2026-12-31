@@ -3,21 +3,6 @@
 @section('title', 'Beranda')
 
 @section('content')
-    {{-- Page-wide scroll scrub (top to bottom): the fixed rail pentagon
-         travels its track and turns while the document scrolls from the
-         first pixel to the last, driven by scroll(root) in app.css. --}}
-    <div class="home-scrub" aria-hidden="true">
-        <div class="home-scrub__rail">
-            <span class="home-scrub__label">Gulir</span>
-            <span class="home-scrub__meter">
-                <span class="home-scrub__track">
-                    <span class="home-scrub__fill" data-scrub="fill"></span>
-                </span>
-                <span class="home-scrub__rotor" data-scrub="rotor"><span class="pentagon"></span></span>
-            </span>
-        </div>
-    </div>
-
     {{-- Homepage composition (PRD §6.2, §8.4): editorial sections driven
          by CMS page sections, followed by dynamic content modules. Each
          module uses a distinct composition so the page never reads as

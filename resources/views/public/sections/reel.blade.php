@@ -1,5 +1,5 @@
 <section class="ruled-panel relative overflow-hidden bg-brand-900 text-white" aria-labelledby="reel">
-    <x-public.ornaments class="opacity-40" />
+    <x-public.ornaments class="opacity-40" data-scrub="orn" />
     <div class="container-site relative py-20 sm:py-28">
         <h2 id="reel" class="text-section !text-white">Pilih tempatmu bertumbuh</h2>
         <p class="mt-4 max-w-lg text-brand-100">Geser untuk melihat organisasi dan ekstrakurikuler.</p>

@@ -433,7 +433,7 @@ main#konten > section:not(.ruled-panel) { position: relative; }
 main#konten > section:not(.ruled-panel)::after { content: ''; position: absolute; top: 2rem; right: 2rem; width: 5rem; height: 5rem; pointer-events: none; opacity: .5; background: radial-gradient(var(--color-brand-400) 2px, transparent 2.5px) 0 0 / 1rem 1rem; }
 header[data-sticky-header]::before { content: ''; display: block; height: 5px; background: linear-gradient(90deg, var(--color-brand-500) 0 25%, var(--color-accent-400) 0 50%, var(--color-flame-500) 0 75%, var(--color-grape-500) 0); }
 .card-hover { transition: translate .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s cubic-bezier(.22, 1, .36, 1); }
-.card-hover:hover { translate: 0 -6px; box-shadow: 6px 6px 0 var(--color-brand-900); }
+.card-hover:hover { translate: 0 -6px; box-shadow: 6px 6px 0 rgb(6 40 42 / .22); }
 .marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
 @keyframes marquee { to { translate: -50% 0; } }
@@ -459,7 +459,7 @@ footer { background-image: radial-gradient(rgb(255 255 255 / .1) 1.5px, transpar
 footer::before, .ruled-panel.relative::after { content: ''; display: block; height: 40px; background: var(--kawung) repeat-x; }
 .ruled-panel.relative::after { position: absolute; inset: auto 0 0; opacity: .55; }
 main .card:not([class*='overflow']) { background-image: var(--kawung); background-repeat: no-repeat; background-position: right -18px top -18px; background-size: 64px; }
-.wordmark { overflow: hidden; white-space: nowrap; text-align: center; font-weight: 800; font-size: clamp(2.25rem, 11vw, 11rem); line-height: 1.15; color: rgb(255 255 255 / .12); user-select: none; }
+.wordmark { position: absolute; inset-inline: 0; bottom: -.5rem; z-index: 0; overflow: hidden; white-space: nowrap; text-align: center; font-weight: 800; font-size: clamp(3.5rem, 13vw, 12rem); line-height: 1; color: rgb(255 255 255 / .13); filter: blur(5px); user-select: none; pointer-events: none; }
 
 /* Frosted header. Blur sits on a layer so fixed menus keep working. */
 header[data-sticky-header] { background: transparent; }
@@ -484,44 +484,51 @@ h1.text-display { text-wrap: balance; }
     @keyframes leave { to { opacity: 0; translate: 0 -12px; } }
     @keyframes enter { from { opacity: 0; translate: 0 24px; } }
 
-    /* Branded page reading-progress bar. */
-    body::after { content: ''; position: fixed; top: 0; left: 0; z-index: 60; width: 100%; height: 5px; background: linear-gradient(90deg, var(--color-brand-500), var(--color-accent-400) 55%, var(--color-flame-500)); transform-origin: left; pointer-events: none; }
+    /* Black reading-progress bar. */
+    body::after { content: ''; position: fixed; top: 0; left: 0; z-index: 60; width: 100%; height: 5px; background: #000; transform-origin: left; pointer-events: none; }
 
-    /* Home scroll-scrub rail: the pentagon travels the track and turns as
-       the document scrolls from the very top to the very bottom. */
-    .home-scrub__rotor { will-change: transform; }
-    .home-scrub__fill { transform-origin: top; }
+    /* Home scroll-scrub elements: ribbon, section ornaments, wavy heading
+       rules, and the footer wordmark all scrub across the full document
+       (0% at the very top to 100% at the very bottom). */
     .home-scrub-ribbon__track { will-change: transform; }
+    [data-scrub='orn'],
+    [data-scrub='wordmark'] { will-change: transform; }
+    [data-home] .text-section::after { transform-origin: left; }
 
     @supports (animation-timeline: scroll()) {
         body::after { animation: progress linear both; animation-timeline: scroll(root block); }
         @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-        [data-scrub='fill'] { animation: scrub-fill linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
-        @keyframes scrub-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-
-        [data-scrub='rotor'] { animation: scrub-rotor linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
-        @keyframes scrub-rotor { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(0, 9rem, 0) rotate(360deg); } }
-
         [data-scrub='ribbon'] { animation: scrub-ribbon linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
         @keyframes scrub-ribbon { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-100% + 100vw), 0, 0); } }
+
+        [data-scrub='orn'] { animation: scrub-orn linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
+        @keyframes scrub-orn { from { transform: translate3d(0, -70px, 0) rotate(-5deg); } to { transform: translate3d(0, 70px, 0) rotate(5deg); } }
+
+        [data-scrub='wordmark'] { animation: scrub-wordmark linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
+        @keyframes scrub-wordmark { from { transform: translate3d(-5%, 0, 0); } to { transform: translate3d(5%, 0, 0); } }
+
+        [data-home] .text-section::after { animation: scrub-underline linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
+        @keyframes scrub-underline { from { transform: scaleX(.3); } to { transform: scaleX(1); } }
     }
 
     /* Fallback for browsers without scroll-driven animations: app.js
-       updates --page-scrub and the ribbon transform on the same rAF loop. */
+       updates --page-scrub on the same rAF loop and the elements below
+       derive their transforms from that single variable. */
     .scroll-fallback body::after { animation: none; transform: scaleX(var(--page-scrub, 0)); }
-    .scroll-fallback [data-scrub='fill'] { animation: none; transform: scaleY(var(--page-scrub, 0)); }
-    .scroll-fallback [data-scrub='rotor'] { animation: none; transform: translate3d(0, calc(var(--page-scrub, 0) * 9rem), 0) rotate(calc(var(--page-scrub, 0) * 360deg)); }
     .scroll-fallback [data-scrub='ribbon'] { animation: none; }
+    .scroll-fallback [data-scrub='orn'] { animation: none; transform: translate3d(0, calc(var(--page-scrub, 0) * 140px - 70px), 0) rotate(calc(var(--page-scrub, 0) * 10deg - 5deg)); }
+    .scroll-fallback [data-scrub='wordmark'] { animation: none; transform: translate3d(calc(var(--page-scrub, 0) * 10% - 5%), 0, 0); }
+    .scroll-fallback [data-home] .text-section::after { animation: none; transform: scaleX(calc(.3 + var(--page-scrub, 0) * .7)); }
 }
 
 /* Ornaments behind page content. */
-main, main section:not(.ruled-panel, .card) { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27520%27%20height%3D%27520%27%20fill%3D%27none%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cg%20opacity%3D%27.22%27%3E%3Cg%20stroke%3D%27%23f59300%27%20transform%3D%27translate%2870%2080%29%27%3E%3Cellipse%20cy%3D%27-13%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cy%3D%2713%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cx%3D%27-13%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3Cellipse%20cx%3D%2713%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%2312a38d%27%20transform%3D%27translate%28380%20330%29%27%3E%3Cellipse%20cy%3D%27-13%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cy%3D%2713%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cx%3D%27-13%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3Cellipse%20cx%3D%2713%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%2770%27%20r%3D%2716%27%20stroke%3D%27%236d4aff%27/%3E%3Cpath%20d%3D%27M450%20150v28M436%20164h28M120%20430v20M110%20440h20%27%20stroke%3D%27%23ff5747%27/%3E%3Cpath%20d%3D%27M40%20270q12-14%2024%200t24%200%2024%200%27%20stroke%3D%27%2312a38d%27/%3E%3Cpath%20d%3D%27M230%20210l18%2030h-36z%27%20stroke%3D%27%23f59300%27/%3E%3Cpath%20d%3D%27M270%20430l22%2016-8%2026h-28l-8-26z%27%20stroke%3D%27%236d4aff%27/%3E%3Cpath%20d%3D%27M470%20440h.1M486%20440h.1M502%20440h.1M470%20456h.1M486%20456h.1M502%20456h.1%27%20stroke%3D%27%230c8374%27%20stroke-width%3D%275%27/%3E%3C/g%3E%3C/svg%3E"); }
+main, main section:not(.ruled-panel, .card) { --bg-y: 0px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27520%27%20height%3D%27520%27%20fill%3D%27none%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cg%20opacity%3D%27.22%27%3E%3Cg%20stroke%3D%27%23f59300%27%20transform%3D%27translate%2870%2080%29%27%3E%3Cellipse%20cy%3D%27-13%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cy%3D%2713%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cx%3D%27-13%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3Cellipse%20cx%3D%2713%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%2312a38d%27%20transform%3D%27translate%28380%20330%29%27%3E%3Cellipse%20cy%3D%27-13%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cy%3D%2713%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cx%3D%27-13%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3Cellipse%20cx%3D%2713%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%2770%27%20r%3D%2716%27%20stroke%3D%27%236d4aff%27/%3E%3Cpath%20d%3D%27M450%20150v28M436%20164h28M120%20430v20M110%20440h20%27%20stroke%3D%27%23ff5747%27/%3E%3Cpath%20d%3D%27M40%20270q12-14%2024%200t24%200%2024%200%27%20stroke%3D%27%2312a38d%27/%3E%3Cpath%20d%3D%27M230%20210l18%2030h-36z%27%20stroke%3D%27%23f59300%27/%3E%3Cpath%20d%3D%27M270%20430l22%2016-8%2026h-28l-8-26z%27%20stroke%3D%27%236d4aff%27/%3E%3Cpath%20d%3D%27M470%20440h.1M486%20440h.1M502%20440h.1M470%20456h.1M486%20456h.1M502%20456h.1%27%20stroke%3D%27%230c8374%27%20stroke-width%3D%275%27/%3E%3C/g%3E%3C/svg%3E"); background-position: left var(--bg-y), center var(--bg-y); }
 @media (min-width: 80rem) {
     main section:not(.ruled-panel, .card) {
         background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27110%27%20height%3D%27700%27%20fill%3D%27none%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cg%20opacity%3D%27.3%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27120%27%20r%3D%2770%27%20stroke%3D%27%23ffb224%27%20stroke-width%3D%2714%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27120%27%20r%3D%2738%27%20stroke%3D%27%2312a38d%27/%3E%3Cg%20stroke%3D%27%2312a38d%27%20transform%3D%27translate%2855%20470%29%27%3E%3Cellipse%20cy%3D%27-13%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cy%3D%2713%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cx%3D%27-13%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3Cellipse%20cx%3D%2713%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27110%27%20height%3D%27700%27%20fill%3D%27none%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cg%20opacity%3D%27.3%27%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27120%27%20r%3D%2770%27%20stroke%3D%27%236d4aff%27%20stroke-width%3D%2714%27/%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27120%27%20r%3D%2738%27%20stroke%3D%27%23ff5747%27/%3E%3Cg%20stroke%3D%27%23ff5747%27%20transform%3D%27translate%2855%20470%29%27%3E%3Cellipse%20cy%3D%27-13%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cy%3D%2713%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cx%3D%27-13%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3Cellipse%20cx%3D%2713%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27520%27%20height%3D%27520%27%20fill%3D%27none%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cg%20opacity%3D%27.22%27%3E%3Cg%20stroke%3D%27%23f59300%27%20transform%3D%27translate%2870%2080%29%27%3E%3Cellipse%20cy%3D%27-13%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cy%3D%2713%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cx%3D%27-13%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3Cellipse%20cx%3D%2713%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%2312a38d%27%20transform%3D%27translate%28380%20330%29%27%3E%3Cellipse%20cy%3D%27-13%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cy%3D%2713%27%20rx%3D%278%27%20ry%3D%2712%27/%3E%3Cellipse%20cx%3D%27-13%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3Cellipse%20cx%3D%2713%27%20rx%3D%2712%27%20ry%3D%278%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%2770%27%20r%3D%2716%27%20stroke%3D%27%236d4aff%27/%3E%3Cpath%20d%3D%27M450%20150v28M436%20164h28M120%20430v20M110%20440h20%27%20stroke%3D%27%23ff5747%27/%3E%3Cpath%20d%3D%27M40%20270q12-14%2024%200t24%200%2024%200%27%20stroke%3D%27%2312a38d%27/%3E%3Cpath%20d%3D%27M230%20210l18%2030h-36z%27%20stroke%3D%27%23f59300%27/%3E%3Cpath%20d%3D%27M270%20430l22%2016-8%2026h-28l-8-26z%27%20stroke%3D%27%236d4aff%27/%3E%3Cpath%20d%3D%27M470%20440h.1M486%20440h.1M502%20440h.1M470%20456h.1M486%20456h.1M502%20456h.1%27%20stroke%3D%27%230c8374%27%20stroke-width%3D%275%27/%3E%3C/g%3E%3C/svg%3E");
         background-repeat: repeat-y, repeat-y, repeat;
-        background-position: left top, right 350px, center top;
+        background-position: left var(--bg-y), right calc(350px + var(--bg-y)), center var(--bg-y);
     }
 }
 
@@ -548,7 +555,7 @@ main, main section:not(.ruled-panel, .card) { background-image: url("data:image/
 .btn-primary,
 .btn-accent { overflow: hidden; isolation: isolate; }
 .btn-primary:hover,
-.btn-accent:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--color-brand-900); }
+.btn-accent:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 rgb(6 40 42 / .28); }
 .btn-primary::after,
 .btn-accent::after {
     content: '';
@@ -601,7 +608,7 @@ footer ul a:hover { transform: translateX(3px); }
 }
 .sticky-card:hover {
     transform: translateY(-3px);
-    box-shadow: 6px 6px 0 var(--color-brand-900);
+    box-shadow: 6px 6px 0 rgb(6 40 42 / .22);
 }
 
 /* Floating back-to-top control (injected in the public layout). */
@@ -631,65 +638,6 @@ footer ul a:hover { transform: translateX(3px); }
 .back-to-top:hover { background: var(--color-brand-700); transform: translateY(-3px) scale(1.05); }
 .back-to-top svg { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
 .back-to-top:hover svg { transform: translateY(-2px); }
-
-/* Home page-wide scroll-scrub rail (desktop only, fixed to the edge). */
-.home-scrub__rail {
-    position: fixed;
-    right: 1.15rem;
-    top: 50%;
-    z-index: 30;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: .6rem;
-    transform: translateY(-50%);
-    pointer-events: none;
-}
-@media (min-width: 1280px) {
-    .home-scrub__rail { display: flex; }
-}
-.home-scrub__label {
-    writing-mode: vertical-rl;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--color-brand-700);
-}
-.home-scrub__meter {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    width: 1.25rem;
-    height: 9rem;
-}
-.home-scrub__track {
-    width: 4px;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 999px;
-    background: rgb(6 40 42 / .14);
-}
-.home-scrub__fill {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--color-accent-400);
-}
-.home-scrub__rotor {
-    position: absolute;
-    top: -.35rem;
-    left: 50%;
-    width: 1.1rem;
-    height: 1.1rem;
-    margin-left: -.55rem;
-}
-.home-scrub__rotor > span {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--color-brand-900);
-}
 
 /* Home page-wide scroll-scrub ribbon. */
 .home-scrub-ribbon {
@@ -735,7 +683,7 @@ footer ul a:hover { transform: translateX(3px); }
 }
 [data-admin] main .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 30px -20px var(--color-brand-900);
+    box-shadow: 0 16px 30px -20px rgb(6 40 42 / .55);
 }
 [data-admin] :is(aside, #drawer-admin) nav a {
     transition:
@@ -749,14 +697,15 @@ footer ul a:hover { transform: translateX(3px); }
 
 /* Reduced motion: remove all additive movement and keep content visible. */
 @media (prefers-reduced-motion: reduce) {
-    .home-scrub__rail,
     body::after { display: none !important; }
     .marquee,
     .orn,
     .scroll-cue__dot,
     [data-scrub],
+    [data-home] .text-section::after,
     [data-admin] main > * { animation: none !important; }
-    [data-scrub='ribbon'] { transform: none !important; }
+    [data-scrub],
+    [data-home] .text-section::after { transform: none !important; }
     .reveal { opacity: 1 !important; translate: none !important; scale: none !important; }
     .btn:active,
     .btn-primary:hover,

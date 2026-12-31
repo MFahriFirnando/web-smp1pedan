@@ -3,10 +3,16 @@ Public site footer (PRD §8.1): school identity, verified contact
 information, key navigation, and legal links in calm groups. Only
 existing verified values are shown; unverified data keeps its notice.
 --}}
-<footer class="mt-20 border-t border-brand-700 bg-brand-900 text-sand-100">
-    @include('components.public.marquee-strip')
+<footer class="relative isolate mt-20 overflow-hidden border-t border-brand-700 bg-brand-900 text-sand-100">
+    <div class="relative z-10">
+        @include('components.public.marquee-strip')
+    </div>
 
-    <div class="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
+    {{-- Large wordmark sits blurred behind the footer content. On the home
+         page it also scrubs horizontally from the top to the bottom. --}}
+    <p class="wordmark" aria-hidden="true" @if (request()->routeIs('home')) data-scrub="wordmark" @endif>SMPN 1 PEDAN</p>
+
+    <div class="container-site relative z-10 grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
         {{-- Identity --}}
         <div class="lg:col-span-5">
             <img src="{{ $school?->logo?->url() ?? asset('images/logo-smp1pedan.png') }}" alt="" class="mb-4 size-20 rounded-2xl bg-white p-2 object-contain" width="48" height="48">
@@ -90,9 +96,7 @@ existing verified values are shown; unverified data keeps its notice.
         </nav>
     </div>
 
-    <p class="wordmark" aria-hidden="true">SMPN 1 PEDAN</p>
-
-    <div class="border-t border-white/10">
+    <div class="relative z-10 border-t border-white/10">
         <div class="container-site flex flex-col gap-2 py-5 text-xs text-sand-300 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ now()->year }} {{ $school?->official_name ?? 'SMP Negeri 1 Pedan' }}. Seluruh hak cipta dilindungi.</p>
             <a href="{{ route('spmb.show') }}" class="transition-colors duration-150 hover:text-white">

@@ -17,7 +17,7 @@
 
     @include('public.partials.header')
 
-    <main id="konten" class="flex-1">
+    <main id="konten" class="flex-1" @if (request()->routeIs('home')) data-home @endif>
         @yield('content')
         @include('public.partials.page-photos')
     </main>
