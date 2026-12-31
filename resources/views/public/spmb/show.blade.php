@@ -33,13 +33,13 @@
         @endif
 
         {{-- Contact CTA (PRD §6.10, §6.11) --}}
-        <div class="mt-10 rounded-2xl bg-brand-700 p-8 text-center text-white">
+        <div class="mt-10 rounded-2xl bg-brand-700 p-8 text-center text-white" data-reveal="zoom">
             <h2 class="text-xl font-display font-medium">Ada pertanyaan soal SPMB?</h2>
             <p class="mx-auto mt-2 max-w-xl text-brand-100">
                 Tim panitia penerimaan siswa baru siap membantu. Kirim pesan melalui formulir kontak.
             </p>
             <a href="{{ route('contact.show') }}"
-                class="btn btn-accent btn-lg mt-6">
+                class="btn btn-accent btn-lg mt-6" data-magnetic>
                 Hubungi Panitia SPMB
             </a>
         </div>

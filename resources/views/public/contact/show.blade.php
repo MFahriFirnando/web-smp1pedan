@@ -108,7 +108,7 @@
                     </div>
 
                     <button type="submit"
-                        class="btn btn-primary btn-lg">
+                        class="btn btn-primary btn-lg" data-magnetic>
                         Kirim Pesan
                     </button>
                 </form>

@@ -5,7 +5,7 @@
             <div class="relative">
                 <h2 class="text-section text-center !text-white">Ada yang ingin ditanyakan?</h2>
                 <p class="mx-auto mt-4 max-w-md">Orang tua dan calon siswa bisa menghubungi sekolah lewat halaman kontak.</p>
-                <a href="{{ route('contact.show') }}" class="btn btn-accent btn-lg mt-8">Hubungi sekolah</a>
+                <a href="{{ route('contact.show') }}" class="btn btn-accent btn-lg mt-8" data-magnetic>Hubungi sekolah</a>
             </div>
         </div>
     </div>

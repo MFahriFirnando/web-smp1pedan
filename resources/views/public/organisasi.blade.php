@@ -9,8 +9,8 @@
                 <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($items as $item)
                         <li id="{{ $item['slug'] }}">
-                            <article class="card card-hover flex h-full flex-col overflow-hidden">
-                                <x-public.photo :file="$item['slug'].'.jpg'" :alt="'Kegiatan '.$item['name']" class="aspect-[4/3]" />
+                            <article class="card card-hover group flex h-full flex-col overflow-hidden">
+                                <x-public.photo :file="$item['slug'].'.jpg'" :alt="'Kegiatan '.$item['name']" class="aspect-[4/3] transition-transform duration-500 group-hover:scale-[1.04]" />
                                 <div class="relative flex-1 p-6 pt-10">
                                     <span class="pentagon absolute -top-8 start-6 grid size-16 place-items-center text-lg font-extrabold text-white {{ $item['color'] }}" aria-hidden="true">{{ mb_substr($item['name'], 0, 1) }}</span>
                                     <h3 class="text-2xl font-extrabold">{{ $item['name'] }}</h3>

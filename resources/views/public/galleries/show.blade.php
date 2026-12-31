@@ -28,11 +28,11 @@
                         <button type="button"
                             data-lightbox="{{ $item->media->url() }}"
                             data-lightbox-caption="{{ $item->caption ?: $item->media->alt_text ?: $gallery->title }}"
-                            class="block w-full overflow-hidden rounded-lg"
+                            class="gallery-tile block w-full rounded-lg"
                             aria-label="Perbesar {{ $item->caption ?: $item->media->name }}">
                             <img src="{{ $item->media->url() }}"
                                 alt="{{ $item->media->alt_text ?: ($item->caption ?: $gallery->title) }}"
-                                class="aspect-square w-full object-cover transition hover:opacity-90"
+                                class="aspect-square w-full object-cover"
                                 loading="lazy">
                         </button>
                         @if ($item->caption)

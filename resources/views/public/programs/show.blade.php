@@ -17,8 +17,10 @@
         <div class="grid gap-8 lg:grid-cols-3">
             <div class="lg:col-span-2">
                 @if ($program->cover)
-                    <img src="{{ $program->cover->url() }}" alt="{{ $program->cover->alt_text ?: $program->title }}"
-                        class="mb-6 w-full rounded-xl object-cover" loading="lazy">
+                    <div class="mb-6 overflow-hidden rounded-xl">
+                        <img src="{{ $program->cover->url() }}" alt="{{ $program->cover->alt_text ?: $program->title }}"
+                            class="w-full rounded-xl object-cover transition-transform duration-500 hover:scale-[1.02]" loading="lazy">
+                    </div>
                 @endif
 
                 @if ($program->description)
@@ -40,8 +42,8 @@
                 @endif
             </div>
 
-            <aside class="space-y-4">
-                <div class="rounded-xl border border-sand-200 bg-white p-5">
+            <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start" data-reveal="right">
+                <div class="sticky-card rounded-xl border border-sand-200 bg-white p-5">
                     <h2 class="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">Detail Program</h2>
                     <dl class="mt-3 space-y-3 text-sm">
                         <div>

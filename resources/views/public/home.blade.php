@@ -3,6 +3,21 @@
 @section('title', 'Beranda')
 
 @section('content')
+    {{-- Page-wide scroll scrub (top to bottom): the fixed rail pentagon
+         travels its track and turns while the document scrolls from the
+         first pixel to the last, driven by scroll(root) in app.css. --}}
+    <div class="home-scrub" aria-hidden="true">
+        <div class="home-scrub__rail">
+            <span class="home-scrub__label">Gulir</span>
+            <span class="home-scrub__meter">
+                <span class="home-scrub__track">
+                    <span class="home-scrub__fill" data-scrub="fill"></span>
+                </span>
+                <span class="home-scrub__rotor" data-scrub="rotor"><span class="pentagon"></span></span>
+            </span>
+        </div>
+    </div>
+
     {{-- Homepage composition (PRD §6.2, §8.4): editorial sections driven
          by CMS page sections, followed by dynamic content modules. Each
          module uses a distinct composition so the page never reads as
@@ -214,6 +229,23 @@
         </section>
     @endif
 
+    {{-- Page-wide scroll scrub ribbon: slides across the viewport as the
+         document scrolls from the very top to the very bottom. --}}
+    <section class="home-scrub-ribbon" aria-hidden="true">
+        <div class="home-scrub-ribbon__track" data-scrub="ribbon">
+            @foreach (range(1, 6) as $copy)
+                <span class="home-scrub-ribbon__item">
+                    <span>Belajar</span>
+                    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" /></svg>
+                    <span>Berkarakter</span>
+                    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" /></svg>
+                    <span>Berkarya</span>
+                    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" /></svg>
+                </span>
+            @endforeach
+        </div>
+    </section>
+
     {{-- Latest news (PRD §6.8): reuses the shared content card for a
          consistent archive entry rhythm. --}}
     @if ($posts->isNotEmpty())
@@ -250,7 +282,7 @@
          a deep brand panel with the ruled texture used elsewhere. --}}
     <section class="bg-white" data-reveal aria-labelledby="spmb-beranda">
         <div class="container-site py-20 sm:py-28">
-            <div class="ruled-panel rounded-2xl bg-brand-800 px-8 py-10 text-white sm:px-12 sm:py-12">
+            <div class="ruled-panel rounded-2xl bg-brand-800 px-8 py-10 text-white sm:px-12 sm:py-12" data-reveal="zoom">
                 <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                     <div class="max-w-xl">
                         <p class="text-xs font-semibold uppercase tracking-[0.08em] text-accent-300">Penerimaan Siswa Baru</p>
@@ -261,7 +293,7 @@
                             Informasi lengkap penerimaan siswa baru — jadwal, persyaratan, dan cara mendaftar.
                         </p>
                     </div>
-                    <a href="{{ route('spmb.show') }}" class="btn btn-accent btn-lg shrink-0">
+                    <a href="{{ route('spmb.show') }}" class="btn btn-accent btn-lg shrink-0" data-magnetic>
                         Lihat Informasi SPMB
                     </a>
                 </div>

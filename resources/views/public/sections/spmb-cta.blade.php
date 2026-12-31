@@ -22,7 +22,7 @@ a deep brand panel — one dominant action, quiet supporting text.
                     @endif
                 </div>
 
-                <a href="{{ route('contact.show') }}" class="btn btn-accent btn-lg shrink-0">
+                <a href="{{ route('contact.show') }}" class="btn btn-accent btn-lg shrink-0" data-magnetic>
                     Hubungi Kami
                 </a>
             </div>

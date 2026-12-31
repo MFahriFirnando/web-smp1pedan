@@ -4,6 +4,8 @@ information, key navigation, and legal links in calm groups. Only
 existing verified values are shown; unverified data keeps its notice.
 --}}
 <footer class="mt-20 border-t border-brand-700 bg-brand-900 text-sand-100">
+    @include('components.public.marquee-strip')
+
     <div class="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
         {{-- Identity --}}
         <div class="lg:col-span-5">

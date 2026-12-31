@@ -432,7 +432,7 @@
 main#konten > section:not(.ruled-panel) { position: relative; }
 main#konten > section:not(.ruled-panel)::after { content: ''; position: absolute; top: 2rem; right: 2rem; width: 5rem; height: 5rem; pointer-events: none; opacity: .5; background: radial-gradient(var(--color-brand-400) 2px, transparent 2.5px) 0 0 / 1rem 1rem; }
 header[data-sticky-header]::before { content: ''; display: block; height: 5px; background: linear-gradient(90deg, var(--color-brand-500) 0 25%, var(--color-accent-400) 0 50%, var(--color-flame-500) 0 75%, var(--color-grape-500) 0); }
-.card-hover { transition: translate .2s, box-shadow .2s; }
+.card-hover { transition: translate .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s cubic-bezier(.22, 1, .36, 1); }
 .card-hover:hover { translate: 0 -6px; box-shadow: 6px 6px 0 var(--color-brand-900); }
 .marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
@@ -484,12 +484,35 @@ h1.text-display { text-wrap: balance; }
     @keyframes leave { to { opacity: 0; translate: 0 -12px; } }
     @keyframes enter { from { opacity: 0; translate: 0 24px; } }
 
+    /* Branded page reading-progress bar. */
+    body::after { content: ''; position: fixed; top: 0; left: 0; z-index: 60; width: 100%; height: 5px; background: linear-gradient(90deg, var(--color-brand-500), var(--color-accent-400) 55%, var(--color-flame-500)); transform-origin: left; pointer-events: none; }
+
+    /* Home scroll-scrub rail: the pentagon travels the track and turns as
+       the document scrolls from the very top to the very bottom. */
+    .home-scrub__rotor { will-change: transform; }
+    .home-scrub__fill { transform-origin: top; }
+    .home-scrub-ribbon__track { will-change: transform; }
+
     @supports (animation-timeline: scroll()) {
-        body::after { content: ''; position: fixed; top: 0; left: 0; z-index: 60; width: 100%; height: 5px; background: var(--color-brand-900); transform-origin: left; animation: progress linear both; animation-timeline: scroll(); }
-        @keyframes progress { from { transform: scaleX(0); } }
-        .parallax { animation: parallax linear both; animation-timeline: view(); }
-        @keyframes parallax { from { transform: translateY(36px); } to { transform: translateY(-36px); } }
+        body::after { animation: progress linear both; animation-timeline: scroll(root block); }
+        @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+        [data-scrub='fill'] { animation: scrub-fill linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
+        @keyframes scrub-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+        [data-scrub='rotor'] { animation: scrub-rotor linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
+        @keyframes scrub-rotor { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(0, 9rem, 0) rotate(360deg); } }
+
+        [data-scrub='ribbon'] { animation: scrub-ribbon linear both; animation-timeline: scroll(root block); animation-range: 0% 100%; }
+        @keyframes scrub-ribbon { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-100% + 100vw), 0, 0); } }
     }
+
+    /* Fallback for browsers without scroll-driven animations: app.js
+       updates --page-scrub and the ribbon transform on the same rAF loop. */
+    .scroll-fallback body::after { animation: none; transform: scaleX(var(--page-scrub, 0)); }
+    .scroll-fallback [data-scrub='fill'] { animation: none; transform: scaleY(var(--page-scrub, 0)); }
+    .scroll-fallback [data-scrub='rotor'] { animation: none; transform: translate3d(0, calc(var(--page-scrub, 0) * 9rem), 0) rotate(calc(var(--page-scrub, 0) * 360deg)); }
+    .scroll-fallback [data-scrub='ribbon'] { animation: none; }
 }
 
 /* Ornaments behind page content. */
@@ -500,4 +523,260 @@ main, main section:not(.ruled-panel, .card) { background-image: url("data:image/
         background-repeat: repeat-y, repeat-y, repeat;
         background-position: left top, right 350px, center top;
     }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Extended motion and micro-interaction layer
+|--------------------------------------------------------------------------
+| Additive only: keeps the existing editorial system and adds transforms,
+| opacity transitions, and scroll-driven details. All movement is limited
+| to transform/opacity and disabled under prefers-reduced-motion.
+*/
+
+/* Buttons: tactile press, restrained lift, and a gold/teal sheen sweep. */
+.btn {
+    position: relative;
+    transition:
+        background-color .18s ease,
+        color .18s ease,
+        border-color .18s ease,
+        transform .22s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .22s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary,
+.btn-accent { overflow: hidden; isolation: isolate; }
+.btn-primary:hover,
+.btn-accent:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--color-brand-900); }
+.btn-primary::after,
+.btn-accent::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .42) 50%, transparent 70%);
+    transform: translateX(-130%);
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+.btn-primary:hover::after,
+.btn-accent:hover::after { transform: translateX(130%); }
+
+/* Magnetic CTAs: JS adds .is-magnetic only on fine pointers. */
+.is-magnetic {
+    will-change: transform;
+    transition:
+        transform .3s cubic-bezier(.22, 1, .36, 1),
+        background-color .18s ease,
+        color .18s ease,
+        border-color .18s ease,
+        box-shadow .22s ease;
+}
+
+/* Reveal variants — classes are still attached by app.js only. */
+.reveal.is-revealed[data-reveal='left'] { animation-name: rise-left; }
+@keyframes rise-left { from { opacity: 0; translate: -32px 0; } }
+.reveal.is-revealed[data-reveal='right'] { animation-name: rise-right; }
+@keyframes rise-right { from { opacity: 0; translate: 32px 0; } }
+.reveal.is-revealed[data-reveal='zoom'] { animation-name: rise-zoom; }
+@keyframes rise-zoom { from { opacity: 0; scale: .96; } }
+
+/* Header identity + footer link micro-interactions. */
+header[data-sticky-header] a:has(img) img { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+header[data-sticky-header] a:has(img):hover img { transform: rotate(-4deg) scale(1.06); }
+footer nav a,
+footer ul a {
+    display: inline-block;
+    transition: color .18s ease, transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+footer nav a:hover,
+footer ul a:hover { transform: translateX(3px); }
+
+/* Sticky detail cards (article sidebars, home growth stack). */
+.sticky-card {
+    transition:
+        transform .3s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .3s cubic-bezier(.22, 1, .36, 1);
+}
+.sticky-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 6px 6px 0 var(--color-brand-900);
+}
+
+/* Floating back-to-top control (injected in the public layout). */
+.back-to-top {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-accent-400);
+    background: var(--color-brand-900);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(14px) scale(.9);
+    pointer-events: none;
+    transition:
+        opacity .25s ease,
+        transform .3s cubic-bezier(.22, 1, .36, 1),
+        background-color .2s ease;
+}
+.back-to-top.is-visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.back-to-top:hover { background: var(--color-brand-700); transform: translateY(-3px) scale(1.05); }
+.back-to-top svg { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.back-to-top:hover svg { transform: translateY(-2px); }
+
+/* Home page-wide scroll-scrub rail (desktop only, fixed to the edge). */
+.home-scrub__rail {
+    position: fixed;
+    right: 1.15rem;
+    top: 50%;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+@media (min-width: 1280px) {
+    .home-scrub__rail { display: flex; }
+}
+.home-scrub__label {
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--color-brand-700);
+}
+.home-scrub__meter {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 1.25rem;
+    height: 9rem;
+}
+.home-scrub__track {
+    width: 4px;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(6 40 42 / .14);
+}
+.home-scrub__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-accent-400);
+}
+.home-scrub__rotor {
+    position: absolute;
+    top: -.35rem;
+    left: 50%;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-left: -.55rem;
+}
+.home-scrub__rotor > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-brand-900);
+}
+
+/* Home page-wide scroll-scrub ribbon. */
+.home-scrub-ribbon {
+    overflow: hidden;
+    border-block: 4px solid var(--color-brand-900);
+    background: var(--color-brand-900);
+    color: #fff;
+    padding-block: 1rem;
+}
+.home-scrub-ribbon__track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 2.5rem;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.03em;
+}
+.home-scrub-ribbon__item { display: inline-flex; align-items: center; gap: 2.5rem; }
+.home-scrub-ribbon__item svg { flex-shrink: 0; color: var(--color-accent-400); }
+
+/* Hero-only parallax layers and scroll cue (top section only). */
+[data-hero] [data-parallax] { will-change: transform; }
+.scroll-cue { display: inline-flex; align-items: center; gap: .5rem; }
+.scroll-cue__dot { display: inline-flex; animation: cue-bob 1.8s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* Gallery tiles: restrained image zoom inside the lightbox grid. */
+.gallery-tile { overflow: hidden; }
+.gallery-tile img { transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
+.gallery-tile:hover img { transform: scale(1.05); }
+
+/* Admin + auth micro-interactions. */
+[data-admin] main > * { animation: admin-enter .5s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes admin-enter { from { opacity: 0; translate: 0 14px; } }
+[data-admin] main .card {
+    transition:
+        transform .25s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .25s cubic-bezier(.22, 1, .36, 1);
+}
+[data-admin] main .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -20px var(--color-brand-900);
+}
+[data-admin] :is(aside, #drawer-admin) nav a {
+    transition:
+        transform .2s cubic-bezier(.22, 1, .36, 1),
+        background-color .18s ease,
+        color .18s ease;
+}
+[data-admin] :is(aside, #drawer-admin) nav a:hover { transform: translateX(2px); }
+[data-auth] .card { animation: auth-enter .55s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes auth-enter { from { opacity: 0; translate: 0 20px; scale: .985; } }
+
+/* Reduced motion: remove all additive movement and keep content visible. */
+@media (prefers-reduced-motion: reduce) {
+    .home-scrub__rail,
+    body::after { display: none !important; }
+    .marquee,
+    .orn,
+    .scroll-cue__dot,
+    [data-scrub],
+    [data-admin] main > * { animation: none !important; }
+    [data-scrub='ribbon'] { transform: none !important; }
+    .reveal { opacity: 1 !important; translate: none !important; scale: none !important; }
+    .btn:active,
+    .btn-primary:hover,
+    .btn-accent:hover,
+    .card-hover:hover,
+    .sticky-card:hover,
+    footer nav a:hover,
+    footer ul a:hover,
+    header[data-sticky-header] a:has(img):hover img,
+    .gallery-tile:hover img,
+    [data-admin] main .card:hover,
+    [data-admin] :is(aside, #drawer-admin) nav a:hover,
+    .back-to-top,
+    .back-to-top:hover,
+    .is-magnetic,
+    [data-hero] [data-parallax] {
+        transform: none !important;
+        translate: none !important;
+        scale: none !important;
+    }
+    .btn-primary::after,
+    .btn-accent::after { display: none; }
 }

@@ -18,7 +18,7 @@ points visitors to the album archive.
             @endif
         </div>
 
-        <a href="{{ route('galleries.index') }}" class="btn btn-primary shrink-0">
+        <a href="{{ route('galleries.index') }}" class="btn btn-primary shrink-0" data-magnetic>
             Lihat Semua Galeri
         </a>
     </div>

@@ -18,7 +18,7 @@ supporting text, and one clear action to the contact form.
         </div>
 
         <div class="md:col-span-4 md:text-end">
-            <a href="{{ route('contact.show') }}" class="btn btn-primary">
+            <a href="{{ route('contact.show') }}" class="btn btn-primary" data-magnetic>
                 Kirim Pesan
             </a>
         </div>

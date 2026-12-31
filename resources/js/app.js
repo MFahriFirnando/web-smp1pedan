@@ -380,7 +380,11 @@ function initReveal() {
         return;
     }
 
-    const targets = [...document.querySelectorAll('main section .container-site > *')].flatMap((el) =>
+    const scopes = document.querySelectorAll(
+        '#konten section .container-site > *, #konten article.container-site > *, #konten > .container-site > *'
+    );
+
+    const targets = [...new Set(scopes)].flatMap((el) =>
         el.matches('ul, ol, .grid') && el.children.length ? [...el.children] : [el]
     );
 
@@ -435,6 +439,156 @@ function initStickyHeader() {
     update();
 }
 
+/**
+ * Page-wide scroll scrub, hero-only parallax, and back-to-top control.
+ *
+ * - The scrub elements (home rail fill/rotor and ribbon) are animated with
+ *   CSS `animation-timeline: scroll(root block)`, which spans the document
+ *   from the very top to the very bottom. This function supplies a
+ *   composable fallback for browsers without scroll-driven animations and
+ *   keeps the back-to-top visibility in sync on one passive rAF loop.
+ * - Parallax is strictly scoped to the hero (`[data-hero]`) in the top
+ *   section; no other section receives a parallax transform.
+ */
+function initScrollEffects() {
+    const root = document.documentElement;
+    const backToTop = document.querySelector('[data-back-to-top]');
+    const hero = document.querySelector('[data-hero]');
+    const ribbon = document.querySelector('[data-scrub="ribbon"]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const supportsScrollTimeline =
+        typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+
+    if (!supportsScrollTimeline) {
+        root.classList.add('scroll-fallback');
+    }
+
+    let heroHeight = 1;
+    let ticking = false;
+
+    const measure = () => {
+        heroHeight = Math.max(1, hero?.offsetHeight ?? 1);
+    };
+
+    const update = () => {
+        const scrollable = Math.max(1, root.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+
+        root.style.setProperty('--page-scrub', progress.toFixed(4));
+        backToTop?.classList.toggle('is-visible', window.scrollY > 560);
+
+        if (!supportsScrollTimeline && ribbon && !reducedMotion.matches) {
+            const distance = Math.max(0, ribbon.scrollWidth - window.innerWidth);
+            ribbon.style.transform = `translate3d(${(-progress * distance).toFixed(2)}px, 0, 0)`;
+        }
+
+        if (hero && !reducedMotion.matches) {
+            const rect = hero.getBoundingClientRect();
+
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                const heroProgress = Math.min(1, Math.max(0, -rect.top / heroHeight));
+
+                hero.querySelectorAll('[data-parallax]').forEach((layer) => {
+                    const speed = Number.parseFloat(layer.dataset.parallax || '0.15');
+                    const offset = (heroProgress * speed * 260).toFixed(2);
+                    layer.style.transform = `translate3d(0, ${offset}px, 0)`;
+                });
+            }
+        }
+
+        ticking = false;
+    };
+
+    const requestUpdate = () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+    };
+
+    const clearParallax = () => {
+        hero?.querySelectorAll('[data-parallax]').forEach((layer) => {
+            layer.style.removeProperty('transform');
+        });
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener(
+        'resize',
+        () => {
+            measure();
+            requestUpdate();
+        },
+        { passive: true }
+    );
+
+    reducedMotion.addEventListener?.('change', (event) => {
+        if (event.matches) {
+            clearParallax();
+            if (ribbon) {
+                ribbon.style.removeProperty('transform');
+            }
+        }
+        requestUpdate();
+    });
+
+    backToTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    });
+
+    measure();
+    update();
+}
+
+/**
+ * Subtle magnetic pull for primary CTAs on fine pointers only. The
+ * underlying control keeps its native click, focus, and keyboard behaviour.
+ */
+function initMagnetic() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!window.matchMedia('(pointer: fine)').matches || reducedMotion.matches) {
+        return;
+    }
+
+    document.querySelectorAll('[data-magnetic]').forEach((element) => {
+        let frame = null;
+        let targetX = 0;
+        let targetY = 0;
+
+        element.classList.add('is-magnetic');
+
+        const paint = () => {
+            element.style.transform = `translate3d(${targetX.toFixed(2)}px, ${targetY.toFixed(2)}px, 0)`;
+            frame = null;
+        };
+
+        const schedule = () => {
+            if (!frame) {
+                frame = requestAnimationFrame(paint);
+            }
+        };
+
+        element.addEventListener('pointermove', (event) => {
+            const rect = element.getBoundingClientRect();
+            targetX = ((event.clientX - (rect.left + rect.width / 2)) / rect.width) * 10;
+            targetY = ((event.clientY - (rect.top + rect.height / 2)) / rect.height) * 7;
+            schedule();
+        });
+
+        const reset = () => {
+            targetX = 0;
+            targetY = 0;
+            schedule();
+        };
+
+        element.addEventListener('pointerleave', reset);
+        element.addEventListener('pointercancel', reset);
+        element.addEventListener('blur', reset);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initDrawer();
     initDropdowns();
@@ -442,6 +596,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initShare();
     initReveal();
     initStickyHeader();
+    initScrollEffects();
+    initMagnetic();
 });
 /* The CSP blocks inline scripts and handlers, so admin behaviour lives here. */
 document.addEventListener('change', (event) => {

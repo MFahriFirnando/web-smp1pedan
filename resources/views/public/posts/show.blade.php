@@ -18,8 +18,10 @@
         <div class="grid gap-8 lg:grid-cols-3">
             <div class="lg:col-span-2">
                 @if ($post->cover)
-                    <img src="{{ $post->cover->url() }}" alt="{{ $post->cover->alt_text ?: $post->title }}"
-                        class="mb-6 w-full rounded-xl object-cover" loading="lazy">
+                    <div class="mb-6 overflow-hidden rounded-xl">
+                        <img src="{{ $post->cover->url() }}" alt="{{ $post->cover->alt_text ?: $post->title }}"
+                            class="w-full rounded-xl object-cover transition-transform duration-500 hover:scale-[1.02]" loading="lazy">
+                    </div>
                 @endif
 
                 <div class="mb-4 flex flex-wrap items-center gap-3 text-sm text-slate-500">
@@ -64,8 +66,8 @@
             </div>
 
             @if ($related->isNotEmpty())
-                <aside>
-                    <div class="rounded-xl border border-sand-200 bg-white p-5">
+                <aside class="lg:sticky lg:top-24 lg:self-start" data-reveal="right">
+                    <div class="sticky-card rounded-xl border border-sand-200 bg-white p-5">
                         <h2 class="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">Berita Terkait</h2>
                         <ul class="mt-3 space-y-3 text-sm">
                             @foreach ($related as $item)

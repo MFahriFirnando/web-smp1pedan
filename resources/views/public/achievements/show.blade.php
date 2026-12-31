@@ -20,10 +20,10 @@
                 @endif
 
                 @if ($achievement->evidence)
-                    <figure class="mt-6">
+                    <figure class="mt-6 overflow-hidden rounded-xl" data-reveal="zoom">
                         <img src="{{ $achievement->evidence->url() }}"
                             alt="{{ $achievement->evidence->alt_text ?: 'Bukti prestasi: '.$achievement->title }}"
-                            class="w-full rounded-xl object-cover" loading="lazy"
+                            class="w-full rounded-xl object-cover transition-transform duration-500 hover:scale-[1.02]" loading="lazy"
                             data-lightbox="{{ $achievement->evidence->url() }}"
                             data-lightbox-caption="{{ $achievement->evidence->alt_text ?: $achievement->title }}">
                         @if ($achievement->evidence->caption)
@@ -33,8 +33,8 @@
                 @endif
             </div>
 
-            <aside>
-                <div class="rounded-xl border border-sand-200 bg-white p-5">
+            <aside class="lg:sticky lg:top-24 lg:self-start" data-reveal="right">
+                <div class="sticky-card rounded-xl border border-sand-200 bg-white p-5">
                     <h2 class="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">Detail Prestasi</h2>
                     <dl class="mt-3 space-y-3 text-sm">
                         <div>
